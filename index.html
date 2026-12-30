@@ -154,14 +154,128 @@ footer .fm span{background:linear-gradient(105deg,#b8912c,var(--gold2));-webkit-
  html{scroll-behavior:auto}.ticker .track{animation:none}
  .rv{opacity:1;transform:none;transition:none}*{transition:none!important}
 }
+
+/* ===== V3 FAN PLAYGROUND: pics, layers, tap everything ===== */
+.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tap:active{transform:scale(.985)}
+.card.tap:hover{border-color:rgba(212,175,55,.75);box-shadow:0 24px 54px rgba(0,0,0,.55),0 0 0 1px rgba(212,175,55,.25)}
+.hint{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.hint::after{content:"›";font-size:16px;line-height:1}
+tbody tr.tap:hover{background:rgba(212,175,55,.12)}
+tbody tr.tap td:first-child::before{content:"▸ ";color:var(--red2)}
+section{position:relative}
+section[data-ghost]::before{content:attr(data-ghost);position:absolute;top:18px;right:-6px;font-family:var(--disp);font-weight:900;font-size:clamp(120px,22vw,230px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(212,175,55,.13);pointer-events:none;z-index:0}
+section>*{position:relative;z-index:1}
+/* hero photo collage — overlapping framed pics, title over them */
+.hero-in{z-index:3}
+.collage{position:absolute;right:2%;top:9%;width:460px;height:520px;z-index:1;pointer-events:none}
+.collage button{position:absolute;padding:0;border:3px solid rgba(243,217,123,.85);border-radius:10px;overflow:hidden;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.65);pointer-events:auto;min-height:0}
+.collage button:hover{box-shadow:0 34px 80px rgba(0,0,0,.7),0 0 0 2px var(--gold2)}
+.collage img{display:block;width:100%;height:100%;object-fit:cover}
+.collage .c1{width:250px;height:330px;right:150px;top:0;transform:rotate(-5deg);z-index:2}
+.collage .c2{width:235px;height:315px;right:0;top:70px;transform:rotate(4deg);z-index:3}
+.collage .c3{width:200px;height:255px;right:215px;top:255px;transform:rotate(3deg);z-index:4}
+.collage .c4{width:195px;height:250px;right:25px;top:330px;transform:rotate(-4deg);z-index:5}
+.hero h1{position:relative;z-index:4}
+.stats{z-index:6}
+@media(max-width:900px){
+ .collage{position:relative;right:auto;top:auto;width:100%;height:215px;margin:26px 0 -6px}
+ .collage .c1{width:38%;height:200px;left:0;right:auto;top:8px}
+ .collage .c2{width:38%;height:210px;left:31%;right:auto;top:0}
+ .collage .c3{width:36%;height:195px;left:62%;right:auto;top:12px}
+ .collage .c4{display:none}
+ .stats{margin-top:0}
+}
+/* champion photo strip overlapping cards */
+.photostrip{display:flex;align-items:flex-end;margin:34px 0 -26px;position:relative;z-index:2;padding:0 6px}
+.photostrip button{flex:1;padding:0;border:3px solid rgba(243,217,123,.8);border-radius:12px;overflow:hidden;background:#000;box-shadow:0 24px 50px rgba(0,0,0,.6);min-height:0}
+.photostrip button:nth-child(1){transform:rotate(-3deg);z-index:1}
+.photostrip button:nth-child(2){transform:rotate(1.5deg) translateY(-12px);margin:0 -18px;z-index:3;flex:1.25}
+.photostrip button:nth-child(3){transform:rotate(3deg);z-index:2}
+.photostrip img{display:block;width:100%;height:170px;object-fit:cover}
+#champGrid{position:relative;z-index:1}
+#champGrid .champ{padding-top:44px}
+/* gallery */
+.gstrip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 4px 18px;scrollbar-width:thin}
+.gcard{flex:0 0 240px;scroll-snap-align:start;padding:0;text-align:left;background:#0d0e17;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:0;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.gcard:nth-child(odd){transform:rotate(-1.2deg) translateY(6px)}
+.gcard:nth-child(even){transform:rotate(1.2deg)}
+.gcard:hover{border-color:rgba(212,175,55,.7)}
+.gcard img{display:block;width:100%;height:270px;object-fit:cover}
+.gcard .gcap{display:block;padding:14px 16px 16px}
+.gcard .gcap b{font-family:var(--disp);text-transform:uppercase;font-size:16px;color:#fff;display:block;line-height:1.15}
+.gcard .gcap small{color:var(--mut);font-size:13px;line-height:1.45;display:block;margin-top:5px}
+/* wrestler photos overlapping card edge */
+#starGrid{gap:30px 16px;margin-top:52px}
+.wrestler{overflow:visible}
+.wphoto{display:block;width:calc(100% + 12px);height:190px;object-fit:cover;object-position:top center;border-radius:14px;border:2px solid rgba(212,175,55,.6);margin:-46px -6px 16px;box-shadow:0 20px 44px rgba(0,0,0,.55);transform:rotate(-1deg)}
+.wrestler .init{margin-top:-46px;position:relative;z-index:2}
+/* fan zone */
+.fanzone{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.toy{background:linear-gradient(150deg,rgba(200,16,46,.16),rgba(255,255,255,.03) 50%),#0d0e17;border:1px solid rgba(212,175,55,.4);border-radius:20px;padding:28px;position:relative;overflow:hidden}
+.toy h3{font-size:24px;margin-bottom:8px}
+.toy p{color:#c6c7cf;font-size:15.5px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:18px 0}
+.fighter{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.fighter img{width:100%;height:150px;object-fit:cover;object-position:top;border-radius:10px;border:2px solid rgba(212,175,55,.55)}
+.fighter .init{width:84px;height:84px;margin:14px auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:900;font-size:28px;color:var(--gold2);background:radial-gradient(circle at 50% 38%,rgba(200,16,46,.45),rgba(0,0,0,.4) 72%);border:2px solid rgba(212,175,55,.65)}
+.fighter b{font-family:var(--disp);text-transform:uppercase;font-size:17px;line-height:1.15;display:block;margin-top:10px}
+.fighter small{color:var(--mut);display:block;margin-top:6px;line-height:1.5;font-size:13px}
+.vsbadge{align-self:center;font-family:var(--disp);font-weight:900;font-size:26px;color:#fff;background:radial-gradient(circle,var(--red2),#8f0b21);width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--gold2);box-shadow:0 12px 32px rgba(200,16,46,.5);transform:rotate(-6deg);z-index:2;margin:0 -16px}
+.verdict{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--gold2);text-align:center;min-height:26px}
+select{width:100%;min-height:50px;border-radius:12px;border:1px solid rgba(212,175,55,.5);background:#12131d;color:#fff;font-size:16px;font-weight:700;padding:10px 14px;margin:6px 0 12px}
+.bellbtn{width:118px;height:118px;border-radius:50%;font-family:var(--disp);font-size:17px;font-weight:900;text-transform:uppercase;background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold2) 45%,#8a6d1c);color:#241a00;border:3px solid rgba(255,255,255,.35);box-shadow:0 18px 44px rgba(212,175,55,.35),inset 0 -10px 22px rgba(0,0,0,.35)}
+.bellbtn:active{transform:scale(.93)}
+/* modal + lightbox */
+.scrim{position:fixed;inset:0;z-index:200;background:rgba(3,4,8,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center}
+.scrim.open{display:flex}
+.sheet{background:linear-gradient(165deg,#171826,#0b0c14 60%);border:1px solid rgba(212,175,55,.5);border-bottom:0;border-radius:24px 24px 0 0;width:100%;max-width:680px;max-height:88svh;overflow:auto;padding:0 26px 34px;position:relative;box-shadow:0 -30px 90px rgba(0,0,0,.7);animation:rise .28s ease}
+@keyframes rise{from{transform:translateY(46px);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:761px){.scrim{align-items:center;padding:24px}.sheet{border-radius:24px;border-bottom:1px solid rgba(212,175,55,.5);max-height:86vh}}
+.sheet .mimg{display:block;width:calc(100% + 52px);margin:0 -26px 20px;height:300px;object-fit:cover;object-position:top center}
+.sheet h3{font-size:clamp(26px,6vw,38px);line-height:1.02;margin:22px 0 8px}
+.sheet .mimg+h3{margin-top:0}
+.sheet p{color:#cfd0d8}
+.sheet .mrow{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:15.5px}
+.sheet .mrow span{color:var(--mut);text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;font-weight:800;padding-top:3px;white-space:nowrap}
+.sheet .mrow b{text-align:right;color:#fff}
+.xbtn{position:sticky;top:14px;float:right;z-index:5;width:48px;height:48px;min-height:48px;border-radius:50%;padding:0;font-size:20px;background:rgba(10,11,18,.85);border:1px solid rgba(212,175,55,.6);color:var(--gold2);margin-top:14px}
+body.lock{overflow:hidden}
+.lb{position:fixed;inset:0;z-index:210;background:rgba(2,3,6,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+.lb.open{display:flex}
+.lb img{max-width:min(94vw,980px);max-height:70svh;border-radius:14px;border:2px solid rgba(212,175,55,.6);box-shadow:0 40px 110px rgba(0,0,0,.8);object-fit:contain;background:#000}
+.lb .lbcap{max-width:760px;text-align:center;margin-top:18px}
+.lb .lbcap b{font-family:var(--disp);text-transform:uppercase;font-size:22px;display:block}
+.lb .lbcap small{color:var(--mut);display:block;margin-top:6px;line-height:1.55}
+.lb .lbcap a{color:var(--gold2)}
+.lbnav{display:flex;gap:12px;margin-top:16px;align-items:center}
+.lbnav button{min-width:56px;white-space:nowrap;padding:12px 16px}
+.lbcount{color:var(--mut);font-weight:800;letter-spacing:.2em;font-size:12px}
+.credits{columns:2;column-gap:34px;font-size:13.5px;color:var(--mut);margin-top:14px}
+.credits li{break-inside:avoid;margin-bottom:9px}
+@media(max-width:760px){
+ .fanzone{grid-template-columns:1fr}
+ .photostrip img{height:118px}
+ .gcard{flex-basis:205px}.gcard img{height:235px}
+ .credits{columns:1}
+ .sheet .mimg{height:240px}
+ .fighter img{height:118px}
+}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}.collage button,.gcard,.wphoto{transform:none}}
 </style></head><body>
-<nav><div class="navin"><a class="wordmark" href="#top">THE <span>VAULT</span><small>WWE HISTORY</small></a><div class="row"><a href="#champions">Champions</a><a href="#eras">Eras</a><a href="#mania">WrestleMania</a><a href="#rumble">Royal Rumble</a><a href="#records">Records</a><a href="#legends">Legends</a><a href="#factions">Factions</a><a href="#venues">Venues &amp; TV</a><a href="#quiz">Quiz</a></div></div>
+<nav><div class="navin"><a class="wordmark" href="#top">THE <span>VAULT</span><small>WWE HISTORY</small></a><div class="row"><a href="#champions">Champions</a><a href="#eras">Eras</a><a href="#mania">WrestleMania</a><a href="#rumble">Royal Rumble</a><a href="#records">Records</a><a href="#legends">Legends</a><a href="#factions">Factions</a><a href="#venues">Venues &amp; TV</a><a href="#gallery">Gallery</a><a href="#fanzone">Fan Zone</a><a href="#quiz">Quiz</a></div></div>
 <div class="searchbar"><input type="search" id="q" placeholder="Search anything — try “Undertaker”, “1998”, “ladder”…" aria-label="Search the site"><button id="clearQ">Clear</button></div></nav>
 <header class="hero" id="top"><div class="beams"></div><div class="ropes"></div><div class="crowd"></div>
 <div class="hero-in"><div class="kick">Unofficial fan archive · Est. 1953</div>
 <h1><span class="out">THE</span> <span class="foil">VAULT</span></h1>
 <p class="lede">73 years of WWE history in one place — every era, every WrestleMania, every Royal Rumble winner, the champions, the records and the legends. Built by a fan, for fans.</p>
-<div class="cta"><a class="solid" href="#champions">Current champions</a><a class="ghost" href="#mania">Every WrestleMania</a></div></div>
+<div class="cta"><a class="solid" href="#champions">Current champions</a><a class="ghost" href="#fanzone">Fan Zone — dream matches</a></div>
+<div class="collage" aria-label="Photo collage — tap a photo to enlarge">
+<button class="c1" data-photo="undertaker.jpg" aria-label="Enlarge photo: The Undertaker"><img src="assets/undertaker.jpg" alt="The Undertaker" width="970" height="1200" fetchpriority="high"></button>
+<button class="c2" data-photo="cena-rock.jpg" aria-label="Enlarge photo: The Rock and John Cena"><img src="assets/cena-rock.jpg" alt="The Rock and John Cena at WrestleMania XL" width="960" height="1200"></button>
+<button class="c3" data-photo="rhea.jpg" aria-label="Enlarge photo: Rhea Ripley"><img src="assets/rhea.jpg" alt="Rhea Ripley holding a championship" width="1069" height="1200"></button>
+<button class="c4" data-photo="hogan.jpg" aria-label="Enlarge photo: Hulk Hogan"><img src="assets/hogan.jpg" alt="Hulk Hogan circa 1985" width="863" height="1200" loading="lazy"></button>
+</div></div>
 <div class="stats">
 <div class="stat"><b>1953</b><small>Founded</small></div>
 <div class="stat"><b>42</b><small>WrestleManias</small></div>
@@ -174,7 +288,12 @@ footer .fm span{background:linear-gradient(105deg,#b8912c,var(--gold2));-webkit-
 <div class="wrap">
 
 <section id="champions" data-searchable><div class="eyebrow"><span class="no">01</span> Champions</div><h2>Current <span class="gold">Champions</span></h2>
-<p class="sub">Main-roster title holders <b>as of December 29, 2026</b> (aired results; taped-but-unaired changes not counted). Cross-checked against WWE.com results and year-end champion roundups.</p>
+<p class="sub">Main-roster title holders <b>as of December 29, 2026</b> (aired results; taped-but-unaired changes not counted). Cross-checked against WWE.com results and year-end champion roundups. <b>Tap any champion card</b> for the full story of that title.</p>
+<div class="photostrip" aria-label="Championship photos — tap to enlarge">
+<button data-photo="belt.jpg" aria-label="Enlarge photo: WWWF championship belt"><img src="assets/belt.jpg" alt="WWWF Heavyweight Championship belt, 1971" width="1200" height="635" loading="lazy"></button>
+<button data-photo="sofi.jpg" aria-label="Enlarge photo: WrestleMania 39 at SoFi Stadium"><img src="assets/sofi.jpg" alt="WrestleMania 39 crowd at SoFi Stadium" width="1200" height="900" loading="lazy"></button>
+<button data-photo="becky.jpg" aria-label="Enlarge photo: Becky Lynch"><img src="assets/becky.jpg" alt="Becky Lynch holding a championship" width="817" height="1200" loading="lazy"></button>
+</div>
 <div class="grid" id="champGrid"></div>
 <p class="note">One title sat vacant at year-end: the Women's Intercontinental Championship was vacated Dec 21, 2026 after IYO SKY was sidelined, with a ladder match set for January 2027. Penta also held the men's Money in the Bank briefcase heading into 2027.</p>
 <h3 style="margin-top:28px">Title history — the all-time leaders</h3>
@@ -193,6 +312,10 @@ footer .fm span{background:linear-gradient(105deg,#b8912c,var(--gold2));-webkit-
 <div class="card"><h3>Longest combined time as WWE Champion</h3><p><b>Bruno Sammartino — 4,040 days</b> across two reigns. Nobody is close: Hogan 2,185 · Bob Backlund 2,138 · Roman Reigns 1,380+ · Pedro Morales 1,027.</p></div>
 <div class="card"><h3>The 1,316-day reign</h3><p>Roman Reigns held the Universal/WWE title from Aug 30, 2020 to Apr 7, 2024 — the longest world-title reign of the modern era, ended by Cody Rhodes at WrestleMania 40.</p></div>
 </div></section>
+
+<section id="gallery" data-searchable><div class="eyebrow"><span class="no">★</span> Fan Gallery</div><h2>Tap a <span class="gold">Photo</span></h2>
+<p class="sub">Real photos, legally licensed from Wikimedia Commons — every credit is listed under Sources. Swipe the strip, tap any shot to blow it up full-screen.</p>
+<div class="gstrip" id="gStrip"></div></section>
 
 <section id="eras" data-searchable><div class="eyebrow"><span class="no">02</span> The Eras</div><h2>The <span class="gold">Eras</span></h2>
 <p class="sub">From smoky Northeast arenas to Netflix and stadium shows on four continents.</p>
@@ -229,7 +352,7 @@ footer .fm span{background:linear-gradient(105deg,#b8912c,var(--gold2));-webkit-
 </section>
 
 <section id="legends" data-searchable><div class="eyebrow"><span class="no">06</span> Legends</div><h2>Legends & <span class="gold">Stars</span></h2>
-<p class="sub">45 profiles. Filter by era, or use the search bar up top.</p>
+<p class="sub">45 profiles. Filter by era, search up top — and <b>tap any legend</b> for their full profile.</p>
 <div class="filters" id="eraFilters"></div>
 <div class="grid" id="starGrid"></div></section>
 
@@ -246,6 +369,23 @@ footer .fm span{background:linear-gradient(105deg,#b8912c,var(--gold2));-webkit-
 <div class="card"><h3>The Big Five</h3><p>Royal Rumble (Jan) → WrestleMania (spring) → Money in the Bank / King & Queen of the Ring (summer) → SummerSlam (Aug) → Survivor Series: WarGames (Nov), plus Crown Jewel and international stadium shows.</p></div>
 </div></section>
 
+<section id="fanzone" data-searchable><div class="eyebrow"><span class="no">★</span> Fan Zone</div><h2>Fan <span class="gold">Zone</span></h2>
+<p class="sub">Stuff to play with. No instructions needed — just tap.</p>
+<div class="fanzone">
+<div class="toy"><h3>Dream <span class="gold">Match</span></h3><p>Two legends, one ring, any era. Who you got?</p>
+<div class="vs" id="dreamVs"></div><p class="verdict" id="dreamVerdict"></p>
+<p style="text-align:center"><button class="gold" id="dreamBtn">Book another match</button></p></div>
+<div class="toy"><h3>Legend vs <span class="gold">Legend</span></h3><p>Pick any two and settle it on paper.</p>
+<label for="cmpA" style="font-weight:800;letter-spacing:.14em;font-size:11px;text-transform:uppercase;color:var(--gold2)">In this corner</label><select id="cmpA"></select>
+<label for="cmpB" style="font-weight:800;letter-spacing:.14em;font-size:11px;text-transform:uppercase;color:var(--gold2)">And in this corner</label><select id="cmpB"></select>
+<div class="vs" id="cmpVs"></div><p class="verdict" id="cmpVerdict"></p></div>
+<div class="toy" style="text-align:center"><h3>Ring the <span class="gold">Bell</span></h3><p>Three dings. You know what that means.</p>
+<p><button class="bellbtn" id="bellBtn" aria-label="Ring the bell">Ding<br>Ding<br>Ding</button></p><p class="verdict" id="bellMsg"></p></div>
+<div class="toy"><h3>Spin the <span class="gold">Era</span></h3><p>Land on a random chapter of the 73-year story.</p>
+<p class="verdict" id="spinMsg" style="text-align:left;min-height:52px">1953 to today — where will you land?</p>
+<p><button class="gold" id="spinBtn">Spin it</button></p></div>
+</div></section>
+
 <section id="quiz" data-searchable><div class="eyebrow"><span class="no">09</span> Trivia</div><h2>Trivia <span class="gold">Quiz</span></h2>
 <div class="quiz"><p id="qText" style="font-size:20px;font-weight:800"></p><div id="qOpts"></div>
 <p id="qScore"></p><button class="gold" id="qNext">Next question ▶</button></div>
@@ -255,13 +395,22 @@ footer .fm span{background:linear-gradient(105deg,#b8912c,var(--gold2));-webkit-
 </section>
 
 <section data-searchable><div class="eyebrow"><span class="no">10</span> Sources</div><h2>Sources & <span class="gold">Disclaimer</span></h2>
-<p class="sub">Unofficial fan-made history site. Not affiliated with, sponsored or endorsed by WWE or TKO Group Holdings. All wrestler names and event names are trademarks of their owners; this site uses them only to report historical facts and statistics. No logos, photos or footage are used — all design is original.</p>
+<p class="sub">Unofficial fan-made history site. Not affiliated with, sponsored or endorsed by WWE or TKO Group Holdings. All wrestler names and event names are trademarks of their owners; this site uses them only to report historical facts and statistics. No logos or footage are used. Photos are Creative Commons / public-domain images from Wikimedia Commons, credited below; all other design is original.</p>
 <p>Fact-checking sources: <a href="https://www.wwe.com" rel="noopener">WWE.com</a> results & title histories · <a href="https://en.wikipedia.org/wiki/WrestleMania_42" rel="noopener">Wikipedia — WrestleMania 42</a> · <a href="https://en.wikipedia.org/wiki/Royal_Rumble_(2026)" rel="noopener">Royal Rumble 2026</a> · <a href="https://en.wikipedia.org/wiki/Money_in_the_Bank_(2026)" rel="noopener">Money in the Bank 2026</a> · <a href="https://en.wikipedia.org/wiki/King_and_Queen_of_the_Ring_(2026)" rel="noopener">King & Queen of the Ring 2026</a> · <a href="https://en.wikipedia.org/wiki/WWE_Hall_of_Fame_(2026)" rel="noopener">Hall of Fame 2026</a> · year-end 2026 champion roundups (Khel Now, DAZN, Wrestling Central News). Champion list date-stamped Dec 29, 2026; announced attendances are WWE's announced figures.</p>
+<h3 style="margin-top:26px">Photo credits</h3><ul class="credits"><li><a href="https://commons.wikimedia.org/wiki/File:The_Undertaker_April_2014.jpg" rel="noopener">The Undertaker</a> — Miguel Discart, CC BY 2.0, via Wikimedia Commons</li><li><a href="https://commons.wikimedia.org/wiki/File:The_Rock_and_John_Cena,_WrestleMania_XL.jpg" rel="noopener">The Rock & John Cena</a> — Diego Serrano, CC BY 2.0, via Wikimedia Commons</li><li><a href="https://commons.wikimedia.org/wiki/File:Hulk_Hogan,_circa_1985.jpg" rel="noopener">Hulk Hogan</a> — Unknown photographer, Public domain, via Wikimedia Commons</li><li><a href="https://commons.wikimedia.org/wiki/File:Stone_Cold_Steve_Austin_(4840047167)_(cropped).jpg" rel="noopener">Stone Cold Steve Austin</a> — Gage Skidmore from Peoria, AZ, United States of America, CC BY-SA 2.0, via Wikimedia Commons</li><li><a href="https://commons.wikimedia.org/wiki/File:Becky_Lynch_July_2019.jpg" rel="noopener">Becky Lynch</a> — Super Festivals, CC BY 2.0, via Wikimedia Commons</li><li><a href="https://commons.wikimedia.org/wiki/File:Rhea_Ripley_2024.jpg" rel="noopener">Rhea Ripley</a> — Carter Sterling, CC BY-SA 2.0, via Wikimedia Commons</li><li><a href="https://commons.wikimedia.org/wiki/File:Charlotte_Flair_2018.jpg" rel="noopener">Charlotte Flair</a> — Shared Account, CC BY-SA 2.0, via Wikimedia Commons</li><li><a href="https://commons.wikimedia.org/wiki/File:Bret_Hart_on_June_12,_2015_(cropped).jpg" rel="noopener">Bret Hart</a> — Mike Kalasnik, CC BY-SA 2.0, via Wikimedia Commons</li><li><a href="https://commons.wikimedia.org/wiki/File:Rey_Mysterio!.jpg" rel="noopener">Rey Mysterio</a> — jenn, CC BY 2.0, via Wikimedia Commons</li><li><a href="https://commons.wikimedia.org/wiki/File:Shawn_Michaels_WM24_shot_(cropped).jpg" rel="noopener">Shawn Michaels</a> — David Seto from Brooksville, USA, CC BY 2.0, via Wikimedia Commons</li><li><a href="https://commons.wikimedia.org/wiki/File:Triple_H_WWE_Champion_2008.jpg" rel="noopener">Triple H</a> — David Seto from Brooksville, USA, CC BY-SA 3.0, via Wikimedia Commons</li><li><a href="https://commons.wikimedia.org/wiki/File:WWWF_Heavyweight_Wrestling_Championship_1971.jpg" rel="noopener">The WWWF Title (1971)</a> — Nikita Andreev, CC BY 4.0, via Wikimedia Commons</li><li><a href="https://commons.wikimedia.org/wiki/File:Madison_Square_Garden_2011.jpg" rel="noopener">Madison Square Garden</a> — Ilovechoclate, CC BY-SA 3.0, via Wikimedia Commons</li><li><a href="https://commons.wikimedia.org/wiki/File:WrestleMania_39_Saturday_@_SoFi_Stadium.jpg" rel="noopener">WrestleMania 39, SoFi Stadium</a> — Troutfarm27, CC BY-SA 4.0, via Wikimedia Commons</li></ul>
 </section>
 </div>
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="sheet">
+<button class="xbtn" id="mClose" aria-label="Close">✕</button><div id="mBody"></div></div></div>
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+<img id="lbImg" alt="">
+<div class="lbcap"><b id="lbTitle"></b><small id="lbSub"></small><small id="lbCredit"></small></div>
+<div class="lbnav"><button id="lbPrev" aria-label="Previous photo">‹ Prev</button><span class="lbcount" id="lbCount"></span><button id="lbNext" aria-label="Next photo">Next ›</button><button class="gold" id="lbClose">Close ✕</button></div></div>
 <footer><div class="fm">THE <span>VAULT</span></div><p>An unofficial fan archive · History through December 29, 2026 · Made with for wrestling fans</footer>
 <script>
 const $=s=>document.querySelector(s);
+const PHOTOS=[{"f": "undertaker.jpg", "cap": "The Undertaker", "sub": "The Deadman \u2014 21 straight WrestleMania wins.", "credit": "Photo: Miguel Discart \u00b7 CC BY 2.0 \u00b7 Wikimedia Commons", "src": "https://commons.wikimedia.org/wiki/File:The_Undertaker_April_2014.jpg"}, {"f": "cena-rock.jpg", "cap": "The Rock & John Cena", "sub": "Two generations collide at WrestleMania XL (2024).", "credit": "Photo: Diego Serrano \u00b7 CC BY 2.0 \u00b7 Wikimedia Commons", "src": "https://commons.wikimedia.org/wiki/File:The_Rock_and_John_Cena,_WrestleMania_XL.jpg"}, {"f": "hogan.jpg", "cap": "Hulk Hogan", "sub": "Hulkamania in full swing, circa 1985.", "credit": "Photo: Unknown photographer \u00b7 Public domain \u00b7 Wikimedia Commons", "src": "https://commons.wikimedia.org/wiki/File:Hulk_Hogan,_circa_1985.jpg"}, {"f": "austin.jpg", "cap": "Stone Cold Steve Austin", "sub": "The Texas Rattlesnake \u2014 record 3 Royal Rumble wins.", "credit": "Photo: Gage Skidmore from Peoria, AZ, United States of America \u00b7 CC BY-SA 2.0 \u00b7 Wikimedia Commons", "src": "https://commons.wikimedia.org/wiki/File:Stone_Cold_Steve_Austin_(4840047167)_(cropped).jpg"}, {"f": "becky.jpg", "cap": "Becky Lynch", "sub": "The Man \u2014 won the first women's WrestleMania main event.", "credit": "Photo: Super Festivals \u00b7 CC BY 2.0 \u00b7 Wikimedia Commons", "src": "https://commons.wikimedia.org/wiki/File:Becky_Lynch_July_2019.jpg"}, {"f": "rhea.jpg", "cap": "Rhea Ripley", "sub": "Mami \u2014 won the 2023 Rumble from #1.", "credit": "Photo: Carter Sterling \u00b7 CC BY-SA 2.0 \u00b7 Wikimedia Commons", "src": "https://commons.wikimedia.org/wiki/File:Rhea_Ripley_2024.jpg"}, {"f": "charlotte.jpg", "cap": "Charlotte Flair", "sub": "The Queen \u2014 14 world titles, two Rumble wins.", "credit": "Photo: Shared Account \u00b7 CC BY-SA 2.0 \u00b7 Wikimedia Commons", "src": "https://commons.wikimedia.org/wiki/File:Charlotte_Flair_2018.jpg"}, {"f": "bret.jpg", "cap": "Bret Hart", "sub": "The Excellence of Execution.", "credit": "Photo: Mike Kalasnik \u00b7 CC BY-SA 2.0 \u00b7 Wikimedia Commons", "src": "https://commons.wikimedia.org/wiki/File:Bret_Hart_on_June_12,_2015_(cropped).jpg"}, {"f": "rey.jpg", "cap": "Rey Mysterio", "sub": "The greatest luchador ever \u2014 619.", "credit": "Photo: jenn \u00b7 CC BY 2.0 \u00b7 Wikimedia Commons", "src": "https://commons.wikimedia.org/wiki/File:Rey_Mysterio!.jpg"}, {"f": "shawn.jpg", "cap": "Shawn Michaels", "sub": "Mr. WrestleMania at WrestleMania XXIV.", "credit": "Photo: David Seto from Brooksville, USA \u00b7 CC BY 2.0 \u00b7 Wikimedia Commons", "src": "https://commons.wikimedia.org/wiki/File:Shawn_Michaels_WM24_shot_(cropped).jpg"}, {"f": "tripleh.jpg", "cap": "Triple H", "sub": "The Game as WWE Champion, 2008.", "credit": "Photo: David Seto from Brooksville, USA \u00b7 CC BY-SA 3.0 \u00b7 Wikimedia Commons", "src": "https://commons.wikimedia.org/wiki/File:Triple_H_WWE_Champion_2008.jpg"}, {"f": "belt.jpg", "cap": "The WWWF Title (1971)", "sub": "The championship Bruno Sammartino made famous.", "credit": "Photo: Nikita Andreev \u00b7 CC BY 4.0 \u00b7 Wikimedia Commons", "src": "https://commons.wikimedia.org/wiki/File:WWWF_Heavyweight_Wrestling_Championship_1971.jpg"}, {"f": "msg.jpg", "cap": "Madison Square Garden", "sub": "WWE's spiritual home in New York City.", "credit": "Photo: Ilovechoclate \u00b7 CC BY-SA 3.0 \u00b7 Wikimedia Commons", "src": "https://commons.wikimedia.org/wiki/File:Madison_Square_Garden_2011.jpg"}, {"f": "sofi.jpg", "cap": "WrestleMania 39, SoFi Stadium", "sub": "The stadium era \u2014 WrestleMania in Los Angeles, 2023.", "credit": "Photo: Troutfarm27 \u00b7 CC BY-SA 4.0 \u00b7 Wikimedia Commons", "src": "https://commons.wikimedia.org/wiki/File:WrestleMania_39_Saturday_@_SoFi_Stadium.jpg"}];
+const STAR_PHOTO={"The Undertaker": "undertaker.jpg", "John Cena": "cena-rock.jpg", "The Rock": "cena-rock.jpg", "Hulk Hogan": "hogan.jpg", "Stone Cold Steve Austin": "austin.jpg", "Becky Lynch": "becky.jpg", "Rhea Ripley": "rhea.jpg", "Charlotte Flair": "charlotte.jpg", "Bret Hart": "bret.jpg", "Rey Mysterio": "rey.jpg", "Shawn Michaels": "shawn.jpg", "Triple H": "tripleh.jpg"};
 const champs=[
 ["Undisputed WWE Championship","Sami Zayn","SmackDown · won Sep 11, 2026 (Mexico City), regaining it from CM Punk"],
 ["World Heavyweight Championship","Roman Reigns","Raw · beat CM Punk at WrestleMania 42, Apr 19, 2026"],
@@ -275,7 +424,7 @@ const champs=[
 ["WWE Tag Team Championship","The MFTs — Tama Tonga & Talla Tonga","SmackDown · champions since Aug 14, 2026"],
 ["WWE Women's Tag Team Championship","Alexa Bliss & Tatum Paxley","Won Nov 27, 2026 on SmackDown"],
 ["NXT Championship","Grayson Waller","NXT · champion since Aug 30, 2026"]];
-$("#champGrid").innerHTML=champs.map(c=>`<div class="card champ"><span class="tag">${c[0]}</span><p><b>${c[1]}</b></p><p>${c[2]}</p></div>`).join("");
+$("#champGrid").innerHTML=champs.map((c,i)=>`<div class="card champ tap" data-champ="${i}" tabindex="0" role="button" aria-label="${c[1]}, ${c[0]} — tap for title story"><span class="tag">${c[0]}</span><p><b>${c[1]}</b></p><p>${c[2]}</p><span class="hint">Title story</span></div>`).join("");
 const eras=[
 ["1953–1963","Capitol Wrestling","Jess McMahon and Toots Mondt run the Northeast territory out of New York. In 1963 Vince McMahon Sr. breaks from the NWA and crowns Buddy Rogers the first WWWF champion — the company that becomes WWE is born."],
 ["1963–1983","The Bruno Years","Bruno Sammartino sells out Madison Square Garden again and again, holding the title 2,803 days in one reign. Pedro Morales, Bob Backlund and Superstar Billy Graham carry the territory era."],
@@ -286,7 +435,7 @@ const eras=[
 ["2008–2016","PG / Reality Era","Cena carries the company into family-friendly TV, CM Punk's 2011 pipe bomb shakes things up, Daniel Bryan's YES! movement conquers WrestleMania XXX, and the WWE Network launches in 2014."],
 ["2016–2022","New Era & Women's Revolution","Charlotte, Becky, Sasha and Bayley main-event WrestleMania 35. Roman Reigns begins his 1,316-day reign. Pandemic-era shows run from the ThunderDome before crowds roar back in 2021."],
 ["2022–2026","Triple H / TKO Era","Triple H takes creative control in 2022; WWE merges with UFC under TKO in 2023. Cody Rhodes finishes the story, Raw moves to Netflix (2025), John Cena retires as 17-time champion (Dec 2025), AJ Styles retires at the 2026 Rumble, and Oba Femi ends Brock Lesnar's career at SummerSlam 2026."]];
-$("#eraGrid").innerHTML=eras.map(e=>`<div class="card"><div class="yr">${e[0]}</div><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join("");
+$("#eraGrid").innerHTML=eras.map((e,i)=>`<div class="card tap" data-era="${i}" tabindex="0" role="button"><div class="yr">${e[0]}</div><h3>${e[1]}</h3><p>${e[2]}</p><span class="hint">Open this era</span></div>`).join("");
 const wm=[[1,1985,"Madison Square Garden · New York","Hulk Hogan & Mr. T def. Roddy Piper & Paul Orndorff"],
 [2,1986,"3 venues · NY / Chicago / LA","Hulk Hogan def. King Kong Bundy (steel cage)"],
 [3,1987,"Pontiac Silverdome · Detroit","Hulk Hogan def. André the Giant"],
@@ -330,14 +479,15 @@ const wm=[[1,1985,"Madison Square Garden · New York","Hulk Hogan & Mr. T def. R
 [41,2025,"Allegiant Stadium · Las Vegas","John Cena def. Cody Rhodes — record 17th world title"],
 [42,2026,"Allegiant Stadium · Las Vegas","Roman Reigns def. CM Punk; Night 1: Cody Rhodes def. Randy Orton"]];
 let wmDir=1;
-function drawWM(rows){$("#wmTable tbody").innerHTML=rows.map(r=>`<tr><td class="num">WM ${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}
+function drawWM(rows){$("#wmTable tbody").innerHTML=rows.map(r=>`<tr class="tap" data-wm="${wm.indexOf(r)}" tabindex="0" title="Tap for WrestleMania ${r[0]} detail"><td class="num">WM ${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}
 drawWM(wm);
 document.querySelectorAll("#wmTable th").forEach(th=>th.onclick=()=>{const k=+th.dataset.k;wmDir*=-1;drawWM([...wm].sort((a,b)=>(a[k]>b[k]?1:-1)*wmDir))});
 const rrMen=[[1988,"Hacksaw Jim Duggan",13,"First ever Rumble"],[1989,"Big John Studd",27,""],[1990,"Hulk Hogan",25,""],[1991,"Hulk Hogan",24,"Back-to-back"],[1992,"Ric Flair",3,"62 minutes, won the vacant WWF Title"],[1993,"Yokozuna",27,"First Rumble winner to earn a Mania title shot"],[1994,"Bret Hart & Lex Luger",27,"Co-winners — both feet hit at once"],[1995,"Shawn Michaels",1,"Won from #1"],[1996,"Shawn Michaels",18,""],[1997,"Stone Cold Steve Austin",5,"Stole it after being eliminated"],[1998,"Stone Cold Steve Austin",24,""],[1999,"Vince McMahon",2,"The boss wins it"],[2000,"The Rock",24,""],[2001,"Stone Cold Steve Austin",27,"Record 3rd win"],[2002,"Triple H",22,""],[2003,"Brock Lesnar",29,""],[2004,"Chris Benoit",1,"62 minutes from #1"],[2005,"Batista",28,""],[2006,"Rey Mysterio",2,"62:12 — longest winning run at the time"],[2007,"The Undertaker",30,"First #30 winner"],[2008,"John Cena",30,"Surprise return at MSG"],[2009,"Randy Orton",8,""],[2010,"Edge",29,"Surprise return"],[2011,"Alberto Del Rio",38,"Only 40-man Rumble"],[2012,"Sheamus",22,""],[2013,"John Cena",19,""],[2014,"Roman Reigns",15,"Then-record 12 eliminations (finished 2nd)"],[2015,"Roman Reigns",19,""],[2016,"Triple H",30,"Won the WWE Title itself"],[2017,"Randy Orton",23,""],[2018,"Shinsuke Nakamura",14,""],[2019,"Seth Rollins",10,""],[2020,"Drew McIntyre",16,"Eliminated Brock Lesnar"],[2021,"Edge",1,"Won from #1 at 47"],[2022,"Brock Lesnar",30,""],[2023,"Cody Rhodes",30,""],[2024,"Cody Rhodes",15,"Back-to-back"],[2025,"Jey Uso",20,"YEET"],[2026,"Roman Reigns",26,"Riyadh — first Rumble outside North America"]];
 const rrWomen=[[2018,"Asuka",25,"First women's Rumble"],[2019,"Becky Lynch",28,"Won both titles at WM35"],[2020,"Charlotte Flair",17,""],[2021,"Bianca Belair",3,""],[2022,"Ronda Rousey",28,"Surprise return"],[2023,"Rhea Ripley",1,"Won from #1"],[2024,"Bayley",3,"Record 1:03:03 in the match"],[2025,"Charlotte Flair",27,"First two-time women's winner"],[2026,"Liv Morgan",14,"Riyadh; beat Stephanie Vaquer at WM42"]];
-function drawRR(rows){$("#rrTable tbody").innerHTML=rows.map(r=>`<tr><td class="num">${r[0]}</td><td><b>${r[1]}</b></td><td>#${r[2]}</td><td>${r[3]}</td></tr>`).join("")}
+let rrCur=rrMen,rrKind="Men's";
+function drawRR(rows){rrCur=rows;$("#rrTable tbody").innerHTML=rows.map((r,i)=>`<tr class="tap" data-rr="${i}" tabindex="0" title="Tap for ${r[0]} Rumble detail"><td class="num">${r[0]}</td><td><b>${r[1]}</b></td><td>#${r[2]}</td><td>${r[3]}</td></tr>`).join("")}
 drawRR(rrMen);
-document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-r]").forEach(x=>x.classList.remove("on"));b.classList.add("on");drawRR(b.dataset.r==="men"?rrMen:rrWomen)});
+document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-r]").forEach(x=>x.classList.remove("on"));b.classList.add("on");rrKind=b.dataset.r==="men"?"Men's":"Women's";drawRR(b.dataset.r==="men"?rrMen:rrWomen)});
 const recs=[["17","World titles — John Cena","Broke Ric Flair's 16 at WrestleMania 41 (2025), then retired Dec 13, 2025, losing his final match to Gunther."],
 ["2,803 days","Longest WWE Title reign — Bruno Sammartino","1963–1971. A record that will likely never be broken."],
 ["21–0","WrestleMania Streak — The Undertaker","1991–2013. Ended by Brock Lesnar at WrestleMania 30."],
@@ -350,7 +500,7 @@ const recs=[["17","World titles — John Cena","Broke Ric Flair's 16 at WrestleM
 ["13","Most Rumble eliminations in one match — Brock Lesnar","2020. Kane holds the career record with 46."],
 ["9","Most Intercontinental reigns — Chris Jericho","Also the first Undisputed Champion (2001), beating Rock and Austin in one night."],
 ["14","Women's world titles — Charlotte Flair","The most decorated woman of the modern era; two-time Royal Rumble winner."]];
-$("#recGrid").innerHTML=recs.map(r=>`<div class="card rec"><div class="big">${r[0]}</div><div><h3>${r[1]}</h3><p>${r[2]}</p></div></div>`).join("");
+$("#recGrid").innerHTML=recs.map((r,i)=>`<div class="card rec tap" data-rec="${i}" tabindex="0" role="button"><div class="big">${r[0]}</div><div><h3>${r[1]}</h3><p>${r[2]}</p><span class="hint">The record</span></div></div>`).join("");
 $("#mitb").innerHTML="<b>Men:</b> Edge (05) · Rob Van Dam (06) · Mr. Kennedy (07) · CM Punk (08, 09) · Jack Swagger & Kane (10) · Alberto Del Rio & Daniel Bryan (11) · John Cena & Dolph Ziggler (12) · Randy Orton & Damien Sandow (13) · Seth Rollins (14) · Sheamus (15) · Dean Ambrose (16) · Baron Corbin (17) · Braun Strowman (18) · Brock Lesnar (19) · Otis (20) · Big E (21) · Austin Theory (22) · Damian Priest (23) · Drew McIntyre (24) · Seth Rollins (25) · <b>Penta (26)</b>.<br><b>Women:</b> Carmella (17) · Alexa Bliss (18) · Bayley (19) · Asuka (20) · Nikki A.S.H. (21) · Liv Morgan (22) · IYO SKY (23) · Tiffany Stratton (24) · Naomi (25) · <b>Tiffany Stratton again (26)</b> — cashed in to become WWE Women's Champion at Crown Jewel. Famous cash-ins: Edge on Cena (2006), Rollins at WrestleMania 31, Naomi's title win (2025). Failed cash-ins include Cena, Corbin, Strowman and McIntyre.";
 $("#kotr").innerHTML="<b>Kings:</b> Don Muraco (85) · Harley Race (86) · Randy Savage (87) · Ted DiBiase (88) · Tito Santana (89) · Bret Hart (91, 93) · Owen Hart (94) · Mabel (95) · Stone Cold (96 — the Austin 3:16 promo) · Triple H (97) · Ken Shamrock (98) · Billy Gunn (99) · Kurt Angle (00) · Edge (01) · Brock Lesnar (02) · Booker T (06) · William Regal (08) · Sheamus (10) · Wade Barrett (15) · Baron Corbin (19) · Xavier Woods (21) · Gunther (24) · Cody Rhodes (25) · <b>Oba Femi (26)</b>.<br><b>Queens:</b> Zelina Vega (21) · Nia Jax (24) · Jade Cargill (25) · <b>IYO SKY (26)</b>, who beat Liv Morgan in the final at Night of Champions.";
 const stars=[
@@ -403,7 +553,8 @@ const eraList=["All","Golden","New Generation","Attitude","Ruthless","PG","Moder
 $("#eraFilters").innerHTML=eraList.map((e,i)=>`<button class="${i?'':'on'}" data-e="${e}">${e}</button>`).join("");
 function drawStars(f){$("#starGrid").innerHTML=stars.filter(s=>f==="All"||s[1]===f).map(s=>{
 const init=s[0].split(" ").map(w=>w[0]).slice(0,2).join("");
-return `<div class="card wrestler"><div class="init">${init}</div><h3>${s[0]}</h3><span class="tag">${s[1]} Era</span><p><b>Finisher:</b> ${s[2]}<br><b>Titles:</b> ${s[3]}</p><p>${s[4]}</p></div>`}).join("")}
+const ph=STAR_PHOTO[s[0]];
+return `<div class="card wrestler tap" data-star="${stars.indexOf(s)}" tabindex="0" role="button" aria-label="${s[0]} — tap for profile">${ph?`<img class="wphoto" src="assets/${ph}" alt="${s[0]}" loading="lazy" width="800" height="900">`:`<div class="init">${init}</div>`}<h3>${s[0]}</h3><span class="tag">${s[1]} Era</span><p><b>Finisher:</b> ${s[2]}<br><b>Titles:</b> ${s[3]}</p><p>${s[4]}</p><span class="hint">Full profile</span></div>`}).join("")}
 drawStars("All");
 document.querySelectorAll("#eraFilters button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#eraFilters button").forEach(x=>x.classList.remove("on"));b.classList.add("on");drawStars(b.dataset.e)});
 const factions=[
@@ -419,7 +570,7 @@ const factions=[
 ["The Hart Foundation","1985–1997","Bret & Owen Hart, Jim Neidhart, Davey Boy Smith, Brian Pillman. Canada's finest."],
 ["Legion of Doom / Demolition","1980s–90s","The Road Warriors and Ax & Smash defined tag team wrestling for a generation."],
 ["The Usos & The MFTs","2010s–2026","Jimmy & Jey Uso's 622-day reign set the tag record; the MFTs hold SmackDown gold into 2027."]];
-$("#factionGrid").innerHTML=factions.map(f=>`<div class="card"><div class="yr">${f[1]}</div><h3>${f[0]}</h3><p>${f[2]}</p></div>`).join("");
+$("#factionGrid").innerHTML=factions.map((f,i)=>`<div class="card tap" data-faction="${i}" tabindex="0" role="button"><div class="yr">${f[1]}</div><h3>${f[0]}</h3><p>${f[2]}</p><span class="hint">Faction file</span></div>`).join("");
 const quiz=[
 ["Who ended The Undertaker's WrestleMania Streak?",["Roman Reigns","Brock Lesnar","Triple H","Shawn Michaels"],1],
 ["How many world titles did John Cena win?",["14","15","16","17"],3],
@@ -458,7 +609,7 @@ let fi=-1;$("#factBtn").onclick=()=>{let n;do{n=Math.floor(Math.random()*facts.l
 // global search: filter cards/rows/sections
 const q=$("#q");
 q.addEventListener("input",()=>{const t=q.value.trim().toLowerCase();
-document.querySelectorAll(".card, #wmTable tbody tr, #rrTable tbody tr").forEach(el=>{
+document.querySelectorAll(".card, .gcard, #wmTable tbody tr, #rrTable tbody tr").forEach(el=>{
 el.classList.toggle("hidden",!!t&&!el.textContent.toLowerCase().includes(t))});
 if(t)document.querySelectorAll("details").forEach(d=>{if(d.textContent.toLowerCase().includes(t))d.open=true})});
 $("#clearQ").onclick=()=>{q.value="";q.dispatchEvent(new Event("input"));q.focus()};
@@ -470,4 +621,166 @@ els.forEach(function(el){el.classList.add("rv")});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px 12% 0px"});
 els.forEach(function(el){io.observe(el)});
 setTimeout(function(){els.forEach(function(el){el.classList.add("in")})},2500);})();
+
+/* ===== V3 FAN PLAYGROUND JS ===== */
+document.querySelectorAll("section .eyebrow .no").forEach(n=>{
+  const sec=n.closest("section"); if(/^\d+$/.test(n.textContent.trim())) sec.dataset.ghost=n.textContent.trim();});
+
+/* ---- modal system ---- */
+const scrim=$("#scrim"),mBody=$("#mBody");let lastFocus=null;
+function openModal(html){lastFocus=document.activeElement;mBody.innerHTML=html;
+  scrim.classList.add("open");document.body.classList.add("lock");$("#sheet").scrollTop=0;$("#mClose").focus();}
+function closeModal(){scrim.classList.remove("open");document.body.classList.remove("lock");
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+$("#mClose").onclick=closeModal;
+scrim.addEventListener("click",e=>{if(e.target===scrim)closeModal();});
+const row=(k,v)=>`<div class="mrow"><span>${k}</span><b>${v}</b></div>`;
+const photoOf=name=>STAR_PHOTO[name]?`<img class="mimg" src="assets/${STAR_PHOTO[name]}" alt="${name}">`:"";
+
+/* champion detail: belt leaders from the title-history table already on page */
+const BELT_LORE=[
+ "Most reigns: John Cena (14). Longest reign: Bruno Sammartino, 2,803 days. First champion: Buddy Rogers, 1963. The richest prize in the business for 60+ years.",
+ "The 2023 lineage: Seth Rollins was first champion and still holds its longest reign (316 days). Roman Reigns took it from CM Punk in the WrestleMania 42 main event.",
+ "Charlotte Flair's 14 world-title reigns lead the modern era. WWE recognizes The Fabulous Moolah's 28-year reign in the lineage (disputed). Tiffany Stratton cashed in Money in the Bank to win it at Crown Jewel 2026.",
+ "Raw's women's crown: Liv Morgan won the 2026 Royal Rumble, beat Stephanie Vaquer at WrestleMania 42, and is a four-time Women's World Champion.",
+ "Most reigns: Chris Jericho (9). Longest reign: Gunther, 666 days. First champion: Pat Patterson, 1979. The workhorse title.",
+ "Most reigns: Lex Luger, John Cena and Ric Flair (5 each). Longest reign: Lex Luger, 523 days. First champion: Harley Race, 1975 (WCW lineage).",
+ "A title so new its history is being written right now — Jacy Jayne's run since August 2026 is already its longest.",
+ "Vacated Dec 21, 2026 when IYO SKY was sidelined. A ladder match in January 2027 crowns the next champion — somebody is about to make history.",
+ "Most reigns: The Dudley Boyz (9 in WWE). Longest Raw-lineage reign: The New Day, 483 days. First champions: Luke Graham & Tarzan Tyler, 1971.",
+ "Most reigns: The Dudley Boyz (9 in WWE). Longest reign: The Usos, 622 days. Tag wrestling built the territory days — and the MFTs carry it into 2027.",
+ "Bayley and Sasha Banks were the first WWE Women's Tag Team Champions (2019), winning an Elimination Chamber match. The titles are defended across Raw, SmackDown and NXT.",
+ "Most reigns: Bron Breakker, Samoa Joe and Karrion Kross (2 each). Longest reign: Adam Cole, 403 days. First champion: Seth Rollins, 2012."];
+function champModal(i){const c=champs[i];
+  openModal(`<span class="tag">${c[0]}</span><h3 id="mTitle">${c[1]}</h3>
+  ${row("Champion",c[1])}${row("Championship",c[0])}${row("As of","December 29, 2026")}
+  <p>${c[2]}.</p><h3 style="font-size:20px;margin-top:22px">History of this title</h3><p>${BELT_LORE[i]||""}</p>
+  <p><button class="gold" onclick="closeModal();document.querySelector('#fanzone').scrollIntoView({behavior:'smooth'})">Book them in a dream match</button></p>`);}
+
+/* wrestler profile */
+function starModal(i){const s=stars[i];
+  openModal(`${photoOf(s[0])}<span class="tag">${s[1]} Era</span><h3 id="mTitle">${s[0]}</h3>
+  ${row("Finisher",s[2])}${row("Titles",s[3])}${row("Era",s[1])}
+  <p style="font-size:18px">${s[4]}.</p>
+  <p><button class="gold" id="mCompare">Compare vs another legend</button>
+  <button id="mDream">Random dream opponent</button></p>`);
+  $("#mCompare").onclick=()=>{closeModal();$("#cmpA").value=i;drawCompare();
+    document.querySelector("#fanzone").scrollIntoView({behavior:"smooth"});};
+  $("#mDream").onclick=()=>{closeModal();bookDream(i);
+    document.querySelector("#fanzone").scrollIntoView({behavior:"smooth"});};}
+function simpleModal(kicker,title,body){openModal(`<span class="tag">${kicker}</span><h3 id="mTitle">${title}</h3><p style="font-size:17px">${body}</p>`);}
+
+/* gallery + lightbox */
+$("#gStrip").innerHTML=PHOTOS.map((ph,i)=>`<button class="gcard" data-lb="${i}" aria-label="Enlarge photo: ${ph.cap}">
+<img src="assets/${ph.f}" alt="${ph.cap}" loading="lazy" width="800" height="900">
+<span class="gcap"><b>${ph.cap}</b><small>${ph.sub}</small><span class="hint">Tap to enlarge</span></span></button>`).join("");
+let lbI=0;const lb=$("#lightbox");
+function showLB(i){lbI=(i+PHOTOS.length)%PHOTOS.length;const ph=PHOTOS[lbI];
+  const img=$("#lbImg");img.src="assets/"+ph.f;img.alt=ph.cap;
+  $("#lbTitle").textContent=ph.cap;$("#lbSub").textContent=ph.sub;
+  $("#lbCredit").innerHTML=`${ph.credit} · <a href="${ph.src}" rel="noopener" target="_blank">source</a>`;
+  $("#lbCount").textContent=(lbI+1)+" / "+PHOTOS.length;}
+function openLB(i){lastFocus=document.activeElement;showLB(i);lb.classList.add("open");
+  document.body.classList.add("lock");$("#lbClose").focus();}
+function closeLB(){lb.classList.remove("open");document.body.classList.remove("lock");
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+$("#lbNext").onclick=()=>showLB(lbI+1);
+$("#lbPrev").onclick=()=>showLB(lbI-1);
+$("#lbClose").onclick=closeLB;
+lb.addEventListener("click",e=>{if(e.target===lb)closeLB();});
+let touchX=null;
+lb.addEventListener("touchstart",e=>{touchX=e.touches[0].clientX;},{passive:true});
+lb.addEventListener("touchend",e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;
+  if(Math.abs(dx)>45)showLB(lbI+(dx<0?1:-1));touchX=null;},{passive:true});
+document.addEventListener("keydown",e=>{
+  if(lb.classList.contains("open")){
+    if(e.key==="Escape")closeLB();if(e.key==="ArrowRight")showLB(lbI+1);if(e.key==="ArrowLeft")showLB(lbI-1);}
+  else if(scrim.classList.contains("open")&&e.key==="Escape")closeModal();});
+
+/* dream match + compare */
+const fighterHTML=s=>`<div class="fighter">${STAR_PHOTO[s[0]]?`<img src="assets/${STAR_PHOTO[s[0]]}" alt="${s[0]}" loading="lazy">`:`<div class="init">${s[0].split(" ").map(w=>w[0]).slice(0,2).join("")}</div>`}
+<b>${s[0]}</b><small>${s[1]} Era<br>Finisher: ${s[2]}<br>${s[3]}</small></div>`;
+const titleNum=s=>{const m=s[3].match(/\d+/);return m?+m[0]:1;};
+let dreamPair="";
+function bookDream(fixed){let a,b,tries=0;
+  do{a=fixed!==undefined?fixed:Math.floor(Math.random()*stars.length);
+     b=Math.floor(Math.random()*stars.length);tries++;}
+  while((a===b||dreamPair===a+"-"+b)&&tries<40);
+  dreamPair=a+"-"+b;const A=stars[a],B=stars[b];
+  $("#dreamVs").innerHTML=fighterHTML(A)+`<div class="vsbadge">VS</div>`+fighterHTML(B);
+  const lines=[`Main event anywhere on Earth: ${A[0]} vs ${B[0]}.`,
+    `${A[1]} Era vs ${B[1]} Era — book it for WrestleMania.`,
+    `The crowd is split down the middle for ${A[0]} vs ${B[0]}.`,
+    `${A[2]} vs ${B[2]} — somebody's finisher ends it.`];
+  $("#dreamVerdict").textContent=lines[Math.floor(Math.random()*lines.length)];}
+$("#dreamBtn").onclick=()=>bookDream();bookDream();
+$("#cmpA").innerHTML=stars.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join("");
+$("#cmpB").innerHTML=stars.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join("");
+$("#cmpA").value=stars.findIndex(s=>s[0]==="Stone Cold Steve Austin");
+$("#cmpB").value=stars.findIndex(s=>s[0]==="The Rock");
+function drawCompare(){const A=stars[+$("#cmpA").value],B=stars[+$("#cmpB").value];
+  $("#cmpVs").innerHTML=fighterHTML(A)+`<div class="vsbadge">VS</div>`+fighterHTML(B);
+  $("#cmpVerdict").textContent=A===B?"Mirror match! Pick two different legends.":
+    titleNum(A)===titleNum(B)?`Dead even on paper — ${A[3]} vs ${B[3]}. You call it.`:
+    `On paper: ${titleNum(A)>titleNum(B)?A[0]:B[0]} (${A[3]} vs ${B[3]}). In the ring? Anybody's night.`;}
+$("#cmpA").onchange=drawCompare;$("#cmpB").onchange=drawCompare;drawCompare();
+
+/* ring bell — WebAudio, no external audio */
+let actx=null;
+function ding(t){const o=actx.createOscillator(),g=actx.createGain(),o2=actx.createOscillator(),g2=actx.createGain();
+  o.frequency.value=1568;o2.frequency.value=2093;o.type="sine";o2.type="sine";
+  g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);
+  g2.gain.setValueAtTime(.22,t);g2.gain.exponentialRampToValueAtTime(.0001,t+.7);
+  o.connect(g).connect(actx.destination);o2.connect(g2).connect(actx.destination);
+  o.start(t);o2.start(t);o.stop(t+1.15);o2.stop(t+.75);}
+$("#bellBtn").onclick=()=>{try{
+  actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+  if(actx.state==="suspended")actx.resume();
+  const t=actx.currentTime+.02;ding(t);ding(t+.42);ding(t+.84);
+  $("#bellMsg").textContent="Ding ding ding — this match is official!";
+ }catch(e){$("#bellMsg").textContent="Ding ding ding — this match is official!";}};
+
+/* spin the era */
+$("#spinBtn").onclick=()=>{const i=Math.floor(Math.random()*eras.length),e=eras[i];
+  $("#spinMsg").textContent=`You landed on: ${e[1]} (${e[0]})`;
+  simpleModal(e[0],e[1],e[2]+`<br><br><button class="gold" onclick="closeModal();document.querySelector('#eras').scrollIntoView({behavior:'smooth'})">See the full timeline</button>`);};
+
+/* tap-everything delegation (works after re-renders: sort/filter/search) */
+function activate(el){
+  if(el.dataset.champ!==undefined)return champModal(+el.dataset.champ);
+  if(el.dataset.star!==undefined)return starModal(+el.dataset.star);
+  if(el.dataset.era!==undefined){const e=eras[+el.dataset.era];return simpleModal(e[0],e[1],e[2]);}
+  if(el.dataset.faction!==undefined){const f=factions[+el.dataset.faction];return simpleModal(f[1],f[0],f[2]);}
+  if(el.dataset.rec!==undefined){const r=recs[+el.dataset.rec];
+    return simpleModal("The record",r[0]+" — "+r[1],r[2]);}
+  if(el.dataset.wm!==undefined){const r=wm[+el.dataset.wm];
+    return simpleModal("WrestleMania "+r[0]+" · "+r[1],"WrestleMania "+r[0],
+      `${row("Year",r[1])}${row("Venue · City",r[2])}${row("Main event",r[3])}
+       <p style="margin-top:14px">Edition ${r[0]} of 42. ${r[0]===1?"The gamble that built an empire — Hogan and Mr. T closed the first one at the Garden.":r[0]===42?"Roman Reigns beat CM Punk on Night 2; Cody Rhodes beat Randy Orton on Night 1, both at Allegiant Stadium, Las Vegas.":"Tap another row to keep travelling through Mania history."}</p>`);}
+  if(el.dataset.rr!==undefined){const r=rrCur[+el.dataset.rr];
+    return simpleModal(rrKind+" Royal Rumble · "+r[0],r[1]+" wins it",
+      `${row("Year",r[0])}${row("Winner",r[1])}${row("Entered","#"+r[2])}${r[3]?row("Note",r[3]):""}
+       <p style="margin-top:14px">30 enter, one leaves with a WrestleMania title shot. ${r[1]} outlasted them all in ${r[0]}.</p>`);}
+  if(el.dataset.photo!==undefined){const i=PHOTOS.findIndex(ph=>ph.f===el.dataset.photo);
+    return openLB(i<0?0:i);}
+  if(el.dataset.lb!==undefined)return openLB(+el.dataset.lb);
+  if(el.classList.contains("card")){const h=el.querySelector("h3"),p=el.querySelector("p");
+    if(h&&p)return simpleModal("The Vault",h.textContent,p.textContent);}
+}
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-champ],[data-star],[data-era],[data-faction],[data-rec],[data-wm],[data-rr],[data-photo],[data-lb],#venues .card,#champions .grid .card,#mania .grid .card,#rumble .grid .card");
+  if(el&&!e.target.closest("a,button.gold,select,input"))activate(el);});
+document.addEventListener("keydown",e=>{
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-champ],[data-star],[data-era],[data-faction],[data-rec],[data-wm],[data-rr]")){
+    e.preventDefault();activate(e.target);}});
+/* static venue/stat cards get tap affordance */
+document.querySelectorAll("#venues .card,#champions .grid .card,#mania .grid .card,#rumble .grid .card").forEach(c=>{
+  c.classList.add("tap");c.tabIndex=0;
+  if(!c.querySelector(".hint"))c.insertAdjacentHTML("beforeend",'<span class="hint">Tap for more</span>');});
+/* title-leaders table rows */
+document.querySelectorAll("#champions .tblwrap tbody tr").forEach(tr=>{
+  tr.classList.add("tap");tr.tabIndex=0;tr.title="Tap for title history";
+  tr.addEventListener("click",()=>{const t=[...tr.cells].map(c=>c.textContent.trim());
+    simpleModal("Title history",t[0],`${row("Most reigns",t[1])}${row("Longest single reign",t[2])}${row("First champion",t[3])}`);});});
+
 </script></body></html>
