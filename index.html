@@ -3,49 +3,165 @@
 <title>THE VAULT — WWE History, Stats & Records (Unofficial Fan Archive)</title>
 <meta name="description" content="Unofficial fan history of WWE: eras, champions, every WrestleMania and Royal Rumble winner, records, legends, factions and venues.">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0b0b10;color:#f4f1e8;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}
-a{color:#ffd24a}h1,h2,h3{line-height:1.1;margin:.2em 0 .4em}h2{font-size:clamp(28px,6vw,44px);text-transform:uppercase;letter-spacing:.5px}
-h2 .gold{color:#ffd24a}.wrap{max-width:1100px;margin:auto;padding:0 16px 70px}
-.hero{background:radial-gradient(900px 420px at 50% -80px,#7a1020 0,#2a0a12 45%,#0b0b10 75%);padding:52px 16px 34px;text-align:center;border-bottom:4px solid #c8102e}
-.belt{font-size:52px}.hero h1{font-size:clamp(44px,11vw,92px);margin:0;text-transform:uppercase;letter-spacing:2px}
-.hero h1 span{color:#ffd24a}.hero p{max-width:720px;margin:12px auto;color:#e8e2d2;font-size:18px}
-.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
-.stat{background:#17171f;border:1px solid #3a3a48;border-top:3px solid #ffd24a;border-radius:12px;padding:12px 16px;min-width:128px}
-.stat b{font-size:28px;display:block;color:#ffd24a}.stat small{color:#bdb7a6;text-transform:uppercase;letter-spacing:1px}
-nav{position:sticky;top:0;z-index:20;background:rgba(10,10,15,.96);border-bottom:1px solid #333;padding:10px 8px}
-nav .row{display:flex;gap:8px;overflow-x:auto;max-width:1100px;margin:auto;padding-bottom:4px}
-nav a{white-space:nowrap;background:#1c1c26;border:1px solid #3d3d4d;color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:700}
-nav a:active,nav a:hover{background:#c8102e}
-.searchbar{max-width:1100px;margin:10px auto 0;display:flex;gap:8px}
-input[type=search]{flex:1;min-width:0;padding:13px 16px;border-radius:12px;border:2px solid #ffd24a;background:#14141c;color:#fff;font-size:17px}
-button{background:#c8102e;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:16px;cursor:pointer}
-button.gold{background:#ffd24a;color:#111}button:active{transform:scale(.98)}
-section{padding-top:44px}.sub{color:#c9c2ae;max-width:820px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
-.card{background:#15151e;border:1px solid #333341;border-radius:16px;padding:18px}
-.card h3{color:#ffd24a}.card .yr{color:#ff5a6e;font-weight:900;letter-spacing:1px}
-.champ{border-top:4px solid #ffd24a}.champ b{font-size:21px}.tag{display:inline-block;background:#2a2a38;border-radius:999px;padding:2px 10px;font-size:13px;color:#ffd24a;font-weight:700}
-.tblwrap{overflow-x:auto;border:1px solid #333341;border-radius:14px;margin-top:14px;background:#12121a}
-table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #262633;vertical-align:top}
-th{background:#1e1e2a;color:#ffd24a;text-transform:uppercase;font-size:13px;letter-spacing:1px;cursor:pointer}
-tr:hover td{background:#191926}.num{color:#ff5a6e;font-weight:900;white-space:nowrap}
-.rec{display:flex;gap:14px;align-items:flex-start}.rec .big{font-size:30px;font-weight:900;color:#ffd24a;min-width:96px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.filters button{background:#22222f;border:1px solid #444}
-.filters button.on{background:#ffd24a;color:#111}
-.wrestler .init{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#c8102e,#ffd24a);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#111}
-.quiz{background:linear-gradient(135deg,#1d0a10,#17171f);border:2px solid #ffd24a;border-radius:18px;padding:22px;margin-top:16px}
-.quiz button{display:block;width:100%;text-align:left;margin:8px 0;background:#22222f;border:1px solid #4a4a5c}
-.quiz button.right{background:#146c2e}.quiz button.wrong{background:#8f1220}.quiz button.gold{background:#ffd24a;color:#111;text-align:center}
-.fact{font-size:20px;background:#15151e;border-left:6px solid #c8102e;border-radius:12px;padding:18px;margin-top:14px;min-height:76px}
-details{background:#15151e;border:1px solid #333341;border-radius:14px;padding:14px 18px;margin:10px 0}
-summary{font-weight:900;cursor:pointer;font-size:18px;color:#ffd24a}
-footer{border-top:1px solid #333;padding:28px 16px 50px;color:#bdb7a6;text-align:center}
-.hidden{display:none!important}.note{font-size:14px;color:#a99f88}
-@media(max-width:480px){.rec{flex-direction:column;gap:2px}.stat{min-width:calc(50% - 6px)}table{min-width:520px}}
+:root{--bg:#07080d;--bg2:#0c0e16;--panel:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--gold:#d4af37;--gold2:#f3d97b;--red:#c8102e;--red2:#ff2a44;--txt:#f5f3ec;--mut:#a7a9b4;--disp:"Helvetica Neue",Arial,system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:118px}
+body{margin:0;background:radial-gradient(1200px 600px at 85% -100px,rgba(200,16,46,.14),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(212,175,55,.06),transparent 55%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--red);color:#fff}
+a{color:var(--gold2)}:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--disp);line-height:.98;margin:0;text-transform:uppercase}
+h2{font-size:clamp(38px,7.5vw,68px);font-weight:900;letter-spacing:-.015em}
+h2 .gold,h3 .gold{background:linear-gradient(105deg,#9a7b1e,var(--gold2) 45%,#b8912c 70%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h3{font-size:20px;font-weight:800;letter-spacing:.01em}
+p{margin:.55em 0}.wrap{max-width:1180px;margin:auto;padding:0 20px 90px}
+.eyebrow{display:flex;align-items:center;gap:14px;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;margin-bottom:16px}
+.eyebrow::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(212,175,55,.55),transparent)}
+.eyebrow .no{color:var(--red2)}
+.sub{color:var(--mut);max-width:760px;font-size:17px}
+.note{font-size:14px;color:#8b8d99;border-left:2px solid var(--red);padding-left:14px;margin-top:18px}
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(7,8,13,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.navin{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:22px}
+.wordmark{font-family:var(--disp);font-weight:900;font-size:20px;letter-spacing:.06em;color:#fff;text-decoration:none;white-space:nowrap}
+.wordmark span{background:linear-gradient(105deg,#9a7b1e,var(--gold2),#b8912c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wordmark small{display:block;font-size:8.5px;letter-spacing:.42em;color:var(--mut);font-weight:700}
+nav .row{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none;padding:2px}
+nav .row::-webkit-scrollbar{display:none}
+nav .row a{white-space:nowrap;color:#d8d9df;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:10px 12px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav .row a:hover{background:rgba(200,16,46,.18);color:#fff}
+.searchbar{max-width:1180px;margin:auto;padding:0 20px 12px;display:flex;gap:10px}
+input[type=search]{flex:1;min-width:0;min-height:48px;padding:12px 18px;border-radius:999px;border:1px solid rgba(212,175,55,.45);background:rgba(255,255,255,.04);color:#fff;font-size:16px}
+input[type=search]::placeholder{color:#7d7f8a}
+button{background:linear-gradient(180deg,#e01636,#a30d26);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:12px 22px;font-weight:800;font-size:15px;letter-spacing:.04em;cursor:pointer;min-height:48px;transition:transform .15s,box-shadow .15s,background .15s}
+button:hover{box-shadow:0 8px 28px rgba(200,16,46,.35)}button:active{transform:scale(.97)}
+button.gold{background:linear-gradient(105deg,#a8842a,var(--gold2) 50%,#b8912c);color:#161200;border-color:transparent}
+/* HERO */
+.hero{position:relative;min-height:calc(100svh - 118px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:48px 20px 0;text-align:left;
+background:radial-gradient(900px 480px at 50% -160px,rgba(255,42,68,.34),transparent 62%),radial-gradient(700px 420px at 82% 18%,rgba(212,175,55,.16),transparent 60%),radial-gradient(600px 500px at 8% 90%,rgba(200,16,46,.16),transparent 60%),linear-gradient(180deg,#12060c 0,#0a0b13 55%,var(--bg) 100%)}
+.beams{position:absolute;inset:0;pointer-events:none;opacity:.55;background:
+conic-gradient(from 195deg at 18% -10%,transparent 0deg,rgba(255,255,255,.07) 7deg,transparent 15deg),
+conic-gradient(from 150deg at 82% -10%,transparent 0deg,rgba(255,220,130,.09) 7deg,transparent 15deg),
+conic-gradient(from 172deg at 50% -12%,transparent 0deg,rgba(255,255,255,.05) 6deg,transparent 13deg)}
+.ropes{position:absolute;left:0;right:0;bottom:118px;height:150px;pointer-events:none;opacity:.5;
+background:repeating-linear-gradient(180deg,transparent 0 34px,rgba(200,16,46,.55) 34px 37px,transparent 37px 72px);
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.crowd{position:absolute;left:0;right:0;bottom:0;height:120px;pointer-events:none;opacity:.85;
+background:radial-gradient(circle at 12px 118px,#000 11px,transparent 12px),radial-gradient(circle at 44px 122px,#000 13px,transparent 14px),radial-gradient(circle at 78px 116px,#000 10px,transparent 11px);
+background-size:96px 120px,110px 120px,84px 120px;background-repeat:repeat-x;
+-webkit-mask-image:linear-gradient(180deg,transparent,#000 55%);mask-image:linear-gradient(180deg,transparent,#000 55%)}
+.hero-in{position:relative;max-width:1180px;margin:auto;width:100%;padding-bottom:56px}
+.hero .kick{color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;display:flex;align-items:center;gap:16px}
+.hero .kick::before{content:"";width:52px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(76px,15.5vw,172px);font-weight:900;letter-spacing:-.02em;margin:14px 0 6px;text-shadow:0 30px 80px rgba(0,0,0,.6)}
+.hero h1 .out{color:transparent;-webkit-text-stroke:2.5px rgba(245,243,236,.92)}
+.hero h1 .foil{background:linear-gradient(100deg,#8a6d1c 0,var(--gold2) 32%,#fff3c4 50%,#b8912c 68%,var(--gold2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lede{max-width:640px;color:#cfd0d8;font-size:clamp(17px,2.4vw,20px);margin:18px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;min-height:52px;padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:14px}
+.cta .solid{background:linear-gradient(180deg,#e01636,#a30d26);color:#fff;box-shadow:0 14px 40px rgba(200,16,46,.4)}
+.cta .ghost{border:1px solid rgba(212,175,55,.6);color:var(--gold2);background:rgba(212,175,55,.05)}
+.stats{position:relative;max-width:1180px;margin:0 auto;width:100%;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(13,15,24,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;overflow:hidden}
+.stat{padding:22px 14px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--disp);font-size:clamp(26px,4vw,40px);font-weight:900;background:linear-gradient(105deg,#b8912c,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat small{color:var(--mut);text-transform:uppercase;letter-spacing:.22em;font-size:10.5px;font-weight:700}
+/* TICKER */
+.ticker{overflow:hidden;background:linear-gradient(90deg,#8f0b21,var(--red) 30%,#8f0b21);border-block:1px solid rgba(212,175,55,.5);padding:11px 0}
+.ticker .track{display:flex;gap:0;width:max-content;animation:tick 38s linear infinite}
+.ticker:hover .track,.ticker:active .track{animation-play-state:paused}
+.ticker span{white-space:nowrap;color:#fff;font-family:var(--disp);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;padding:0 26px}
+.ticker span i{color:var(--gold2);font-style:normal}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* SECTIONS / CARDS */
+section{padding-top:88px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:30px}
+.card{position:relative;background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.018) 55%);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:rgba(212,175,55,.45);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.card h3{color:#fff;margin-bottom:8px}
+.card p{color:#c6c7cf;font-size:15.5px}
+.card .yr{color:var(--red2);font-family:var(--disp);font-weight:900;letter-spacing:.18em;font-size:13px;margin-bottom:8px}
+.tag{display:inline-block;border:1px solid rgba(212,175,55,.5);color:var(--gold2);border-radius:999px;padding:3px 12px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+/* champion belt plates */
+.champ{border-radius:14px;padding:26px 24px 22px;background:linear-gradient(170deg,rgba(212,175,55,.14),rgba(255,255,255,.02) 42%),linear-gradient(180deg,#14151f,#0c0d15);overflow:hidden}
+.champ::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#8a6d1c,var(--gold2) 45%,#8a6d1c)}
+.champ::after{content:"";position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:2px solid rgba(212,175,55,.55);background:radial-gradient(circle,rgba(212,175,55,.35),transparent 70%)}
+.champ .tag{max-width:calc(100% - 52px);line-height:1.5}
+.champ b{font-family:var(--disp);font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;display:block;margin-top:14px}
+.champ p:last-child{color:var(--mut);font-size:14.5px}
+/* era timeline */
+.timeline{display:block;position:relative;margin-top:36px;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--red),var(--gold),rgba(212,175,55,.15))}
+.timeline .card{margin-bottom:16px}
+.timeline .card::before{content:"";position:absolute;left:-33px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--gold);box-shadow:0 0 0 5px rgba(212,175,55,.14)}
+.timeline .yr{font-size:15px}
+/* tables */
+.tblwrap{overflow:auto;border:1px solid var(--line);border-radius:18px;margin-top:28px;background:rgba(255,255,255,.02);max-height:78vh}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;font-size:15.5px}
+thead th{position:sticky;top:0;z-index:2;background:#12131d;color:var(--gold2);text-transform:uppercase;font-size:12px;letter-spacing:.2em;cursor:pointer;white-space:nowrap}
+tbody tr:nth-child(even){background:rgba(255,255,255,.022)}
+tbody tr:hover{background:rgba(200,16,46,.09)}
+td.num{color:var(--gold2);font-family:var(--disp);font-weight:900;white-space:nowrap;letter-spacing:.04em}
+td b{color:#fff}
+/* records */
+.rec{display:flex;gap:22px;align-items:flex-start}
+.rec .big{font-family:var(--disp);font-size:clamp(30px,4vw,42px);font-weight:900;line-height:1;min-width:118px;background:linear-gradient(105deg,#b8912c,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+details{background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:16px;padding:6px 22px;margin:14px 0}
+summary{font-family:var(--disp);font-weight:800;cursor:pointer;font-size:18px;text-transform:uppercase;letter-spacing:.03em;padding:16px 0;min-height:48px;color:#fff}
+summary::marker{color:var(--gold)}
+details p{color:#c6c7cf;padding-bottom:16px}
+/* filters / wrestlers */
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 4px}
+.filters button{background:rgba(255,255,255,.04);border:1px solid var(--line);color:#d8d9df;box-shadow:none}
+.filters button:hover{border-color:rgba(212,175,55,.6)}
+.filters button.on{background:linear-gradient(105deg,#a8842a,var(--gold2) 55%,#b8912c);color:#161200;border-color:transparent}
+.wrestler .init{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:900;font-size:23px;color:var(--gold2);background:radial-gradient(circle at 50% 38%,rgba(200,16,46,.4),rgba(0,0,0,.35) 72%);border:2px solid rgba(212,175,55,.65);box-shadow:inset 0 0 0 5px rgba(0,0,0,.45),0 10px 26px rgba(0,0,0,.5);margin-bottom:16px}
+.wrestler h3{font-size:22px}
+/* quiz / fact broadcast graphics */
+.quiz{position:relative;border-radius:20px;padding:34px;margin-top:30px;overflow:hidden;background:linear-gradient(140deg,rgba(200,16,46,.22),rgba(255,255,255,.03) 45%),#0d0e17;border:1px solid rgba(212,175,55,.4)}
+.quiz::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--red),var(--gold2),var(--red))}
+#qText{font-family:var(--disp);font-size:clamp(22px,4vw,30px);font-weight:900;text-transform:uppercase;line-height:1.12;margin:0 0 20px}
+.quiz button{display:block;width:100%;text-align:left;margin:10px 0;background:rgba(255,255,255,.05);border:1px solid var(--line);box-shadow:none;border-radius:14px;padding:16px 20px;font-size:16px}
+.quiz button:hover{border-color:rgba(212,175,55,.65)}
+.quiz button.right{background:linear-gradient(180deg,#1d9e4b,#12703a);border-color:transparent}
+.quiz button.wrong{background:linear-gradient(180deg,#d81f3c,#8f0b21);border-color:transparent}
+.quiz button.gold{background:linear-gradient(105deg,#a8842a,var(--gold2) 55%,#b8912c);color:#161200;text-align:center;text-transform:uppercase;letter-spacing:.1em}
+#qScore{color:var(--gold2);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.fact{font-family:var(--disp);font-size:clamp(20px,3.4vw,27px);font-weight:800;line-height:1.3;background:linear-gradient(140deg,rgba(212,175,55,.12),rgba(255,255,255,.02));border:1px solid var(--line);border-left:5px solid var(--red);border-radius:16px;padding:28px;margin-top:18px;min-height:96px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:44px 20px 56px;color:var(--mut);text-align:center;font-size:14px}
+footer .fm{font-family:var(--disp);font-weight:900;font-size:26px;letter-spacing:.08em;color:#fff;text-transform:uppercase}
+footer .fm span{background:linear-gradient(105deg,#b8912c,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hidden{display:none!important}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(max-width:760px){
+ html{scroll-padding-top:150px}
+ .navin{padding:10px 16px;gap:12px}.wordmark{font-size:17px}
+ .hero{min-height:auto;padding:54px 16px 0}.hero .kick{font-size:11px;letter-spacing:.26em}.hero h1{font-size:clamp(64px,19vw,96px)}
+ .hero h1 .out{-webkit-text-stroke-width:1.8px}
+ .stats{grid-template-columns:repeat(3,1fr);border-radius:16px 16px 0 0}
+ .stat{padding:16px 6px;border-bottom:1px solid var(--line)}
+ .stat:nth-child(3n){border-right:0}.stat:nth-child(n+4){border-bottom:0}
+ section{padding-top:62px}.wrap{padding:0 16px 70px}
+ .grid{grid-template-columns:1fr}
+ .rec{flex-direction:column;gap:8px}.rec .big{min-width:0}
+ table{min-width:0;width:100%;table-layout:fixed}th,td{padding:11px 10px;font-size:14px;overflow-wrap:break-word}
+ #wmTable th:nth-child(1){width:16%}#wmTable th:nth-child(2){width:17%}#wmTable th:nth-child(3){width:29%}#wmTable th:nth-child(4){width:38%}#wmTable td:nth-child(2),#rrTable td:nth-child(1){white-space:nowrap}
+ #rrTable th:nth-child(1){width:16%}#rrTable th:nth-child(2){width:34%}#rrTable th:nth-child(3){width:16%}#rrTable th:nth-child(4){width:34%}
+ .tblwrap table:not(#wmTable):not(#rrTable) th{width:25%}
+ .quiz{padding:26px 20px}.timeline{padding-left:28px}.timeline .card::before{left:-27px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}.ticker .track{animation:none}
+ .rv{opacity:1;transform:none;transition:none}*{transition:none!important}
+}
 </style></head><body>
-<header class="hero"><div class="belt">🏆</div>
-<h1>The <span>Vault</span></h1>
-<p>73 years of WWE history in one place — every era, every WrestleMania, every Royal Rumble winner, the champions, the records and the legends. Built by a fan, for fans.</p>
+<nav><div class="navin"><a class="wordmark" href="#top">THE <span>VAULT</span><small>WWE HISTORY</small></a><div class="row"><a href="#champions">Champions</a><a href="#eras">Eras</a><a href="#mania">WrestleMania</a><a href="#rumble">Royal Rumble</a><a href="#records">Records</a><a href="#legends">Legends</a><a href="#factions">Factions</a><a href="#venues">Venues &amp; TV</a><a href="#quiz">Quiz</a></div></div>
+<div class="searchbar"><input type="search" id="q" placeholder="Search anything — try “Undertaker”, “1998”, “ladder”…" aria-label="Search the site"><button id="clearQ">Clear</button></div></nav>
+<header class="hero" id="top"><div class="beams"></div><div class="ropes"></div><div class="crowd"></div>
+<div class="hero-in"><div class="kick">Unofficial fan archive · Est. 1953</div>
+<h1><span class="out">THE</span> <span class="foil">VAULT</span></h1>
+<p class="lede">73 years of WWE history in one place — every era, every WrestleMania, every Royal Rumble winner, the champions, the records and the legends. Built by a fan, for fans.</p>
+<div class="cta"><a class="solid" href="#champions">Current champions</a><a class="ghost" href="#mania">Every WrestleMania</a></div></div>
 <div class="stats">
 <div class="stat"><b>1953</b><small>Founded</small></div>
 <div class="stat"><b>42</b><small>WrestleManias</small></div>
@@ -54,19 +170,14 @@ footer{border-top:1px solid #333;padding:28px 16px 50px;color:#bdb7a6;text-align
 <div class="stat"><b>17</b><small>Cena world titles</small></div>
 <div class="stat"><b>1,700+</b><small>Raw episodes</small></div>
 </div></header>
-<nav><div class="row">
-<a href="#champions">👑 Champions</a><a href="#eras">🕰️ Eras</a><a href="#mania">🌟 WrestleMania</a>
-<a href="#rumble">👑 Royal Rumble</a><a href="#records">📊 Records</a><a href="#legends">💪 Legends</a>
-<a href="#factions">🤝 Factions</a><a href="#venues">🏟️ Venues & TV</a><a href="#quiz">❓ Quiz</a>
-</div><div class="searchbar"><input type="search" id="q" placeholder="🔎 Search anything — try “Undertaker”, “1998”, “ladder”…" aria-label="Search the site">
-<button id="clearQ">Clear</button></div></nav>
+<div class="ticker" aria-hidden="true"><div class="track"><span>21–0 <i>The Streak</i></span><span>17 <i>Cena world titles</i></span><span>1,316 days <i>Reigns' reign</i></span><span>42 <i>WrestleManias</i></span><span>2,803 days <i>Bruno's reign</i></span><span>101,763 <i>Biggest crowd</i></span><span>39 <i>Royal Rumbles</i></span><span>666 days <i>Gunther's IC reign</i></span><span>1,700+ <i>Raw episodes</i></span><span>73 years <i>of history</i></span><span>21–0 <i>The Streak</i></span><span>17 <i>Cena world titles</i></span><span>1,316 days <i>Reigns' reign</i></span><span>42 <i>WrestleManias</i></span><span>2,803 days <i>Bruno's reign</i></span><span>101,763 <i>Biggest crowd</i></span><span>39 <i>Royal Rumbles</i></span><span>666 days <i>Gunther's IC reign</i></span><span>1,700+ <i>Raw episodes</i></span><span>73 years <i>of history</i></span></div></div>
 <div class="wrap">
 
-<section id="champions" data-searchable><h2>👑 Current <span class="gold">Champions</span></h2>
+<section id="champions" data-searchable><div class="eyebrow"><span class="no">01</span> Champions</div><h2>Current <span class="gold">Champions</span></h2>
 <p class="sub">Main-roster title holders <b>as of December 29, 2026</b> (aired results; taped-but-unaired changes not counted). Cross-checked against WWE.com results and year-end champion roundups.</p>
 <div class="grid" id="champGrid"></div>
-<p class="note">⚠️ One title sat vacant at year-end: the Women's Intercontinental Championship was vacated Dec 21, 2026 after IYO SKY was sidelined, with a ladder match set for January 2027. Penta also held the men's Money in the Bank briefcase heading into 2027.</p>
-<h3 style="margin-top:28px">🏅 Title history — the all-time leaders</h3>
+<p class="note">One title sat vacant at year-end: the Women's Intercontinental Championship was vacated Dec 21, 2026 after IYO SKY was sidelined, with a ladder match set for January 2027. Penta also held the men's Money in the Bank briefcase heading into 2027.</p>
+<h3 style="margin-top:28px">Title history — the all-time leaders</h3>
 <div class="tblwrap"><table><thead><tr><th>Championship</th><th>Most reigns</th><th>Longest single reign</th><th>First champion</th></tr></thead><tbody>
 <tr><td><b>WWE Championship</b> (1963– )</td><td>John Cena — 14</td><td>Bruno Sammartino — 2,803 days</td><td>Buddy Rogers (1963)</td></tr>
 <tr><td><b>World Heavyweight</b> (2023– )</td><td>Seth Rollins / Gunther / CM Punk / Roman Reigns — 1 each*</td><td>Seth Rollins — 316 days</td><td>Seth Rollins (2023)</td></tr>
@@ -83,72 +194,72 @@ footer{border-top:1px solid #333;padding:28px 16px 50px;color:#bdb7a6;text-align
 <div class="card"><h3>The 1,316-day reign</h3><p>Roman Reigns held the Universal/WWE title from Aug 30, 2020 to Apr 7, 2024 — the longest world-title reign of the modern era, ended by Cody Rhodes at WrestleMania 40.</p></div>
 </div></section>
 
-<section id="eras" data-searchable><h2>🕰️ The <span class="gold">Eras</span></h2>
+<section id="eras" data-searchable><div class="eyebrow"><span class="no">02</span> The Eras</div><h2>The <span class="gold">Eras</span></h2>
 <p class="sub">From smoky Northeast arenas to Netflix and stadium shows on four continents.</p>
-<div class="grid" id="eraGrid"></div></section>
+<div class="grid timeline" id="eraGrid"></div></section>
 
-<section id="mania" data-searchable><h2>🌟 Every <span class="gold">WrestleMania</span></h2>
+<section id="mania" data-searchable><div class="eyebrow"><span class="no">03</span> WrestleMania</div><h2>Every <span class="gold">WrestleMania</span></h2>
 <p class="sub">All 42 editions, 1985–2026. Tap a column header to sort. Two-night Manias list the Night 2 closer first.</p>
-<div class="tblwrap"><table id="wmTable"><thead><tr><th data-k="0"># ↕</th><th data-k="1">Year ↕</th><th data-k="2">Venue · City</th><th data-k="3">Main event</th></tr></thead><tbody></tbody></table></div>
+<div class="tblwrap"><table id="wmTable"><thead><tr><th data-k="0">#</th><th data-k="1">Year</th><th data-k="2">Venue · City</th><th data-k="3">Main event</th></tr></thead><tbody></tbody></table></div>
 <div class="grid">
-<div class="card"><h3>⚰️ The Streak: 21–0</h3><p>The Undertaker won 21 straight WrestleMania matches (1991–2013) before Brock Lesnar shocked the world at WrestleMania 30. Taker finished 25–2 across 27 Manias — the most appearances ever.</p></div>
-<div class="card"><h3>🏟️ Biggest crowds</h3><p>WrestleMania 32 (AT&amp;T Stadium, 2016) announced 101,763 — the largest crowd in WWE history. WrestleMania III's announced 93,173 at the Pontiac Silverdome stood as the indoor record for decades.</p></div>
-<div class="card"><h3>👑 Mr. WrestleMania</h3><p>Shawn Michaels stole the show so often he earned the nickname — Iron Man classic (XII), retirement match with Ric Flair (XXIV), and two epics with Undertaker (XXV–XXVI). Roman Reigns has closed the show more than anyone in the two-night era.</p></div>
-<div class="card"><h3>🎉 Firsts</h3><p>First women's main event: WrestleMania 35 (Lynch–Rousey–Flair). First two-night Mania: 36 (2020, no crowd). First cash-in in a Mania main event: Seth Rollins, 31. First Mania outside North America is still to come — 43 is headed to Riyadh in 2027.</p></div>
+<div class="card"><h3>The Streak: 21–0</h3><p>The Undertaker won 21 straight WrestleMania matches (1991–2013) before Brock Lesnar shocked the world at WrestleMania 30. Taker finished 25–2 across 27 Manias — the most appearances ever.</p></div>
+<div class="card"><h3>Biggest crowds</h3><p>WrestleMania 32 (AT&amp;T Stadium, 2016) announced 101,763 — the largest crowd in WWE history. WrestleMania III's announced 93,173 at the Pontiac Silverdome stood as the indoor record for decades.</p></div>
+<div class="card"><h3>Mr. WrestleMania</h3><p>Shawn Michaels stole the show so often he earned the nickname — Iron Man classic (XII), retirement match with Ric Flair (XXIV), and two epics with Undertaker (XXV–XXVI). Roman Reigns has closed the show more than anyone in the two-night era.</p></div>
+<div class="card"><h3>Firsts</h3><p>First women's main event: WrestleMania 35 (Lynch–Rousey–Flair). First two-night Mania: 36 (2020, no crowd). First cash-in in a Mania main event: Seth Rollins, 31. First Mania outside North America is still to come — 43 is headed to Riyadh in 2027.</p></div>
 </div></section>
 
-<section id="rumble" data-searchable><h2>👑 Royal <span class="gold">Rumble</span></h2>
+<section id="rumble" data-searchable><div class="eyebrow"><span class="no">04</span> Royal Rumble</div><h2>Royal <span class="gold">Rumble</span></h2>
 <p class="sub">Every winner since 1988 — men and women — with their entry number. 2026 was the first Rumble held outside North America (Riyadh): Roman Reigns and Liv Morgan won, and both left WrestleMania 42 as champions.</p>
 <div class="filters"><button class="on" data-r="men">Men 1988–2026</button><button data-r="women">Women 2018–2026</button></div>
 <div class="tblwrap"><table id="rrTable"><thead><tr><th>Year</th><th>Winner</th><th>Entered</th><th>Note</th></tr></thead><tbody></tbody></table></div>
 <div class="grid">
-<div class="card"><h3>🏆 Most wins</h3><p>Stone Cold Steve Austin — <b>3</b> (1997, 1998, 2001). Two-time winners include Hogan, Michaels, Cena, Batista, Triple H, Orton, Edge, Lesnar, Rhodes, Charlotte Flair and Roman Reigns.</p></div>
-<div class="card"><h3>⏱️ Iron men & women</h3><p>Longest single Rumble run: Gunther, 1:11:40 (2023, entered #1, finished 2nd). Longest women's run: Bayley, 1:03:03 (2024). Ric Flair's 62 minutes to win in 1992 remains legendary.</p></div>
-<div class="card"><h3>💥 Elimination kings</h3><p>Most in one match: Brock Lesnar, 13 (2020). Most all-time: Kane, 46 career eliminations. Shortest stay ever: Santino Marella, about 1 second (2009).</p></div>
-<div class="card"><h3>🎲 Lucky numbers</h3><p>#1 winners: Michaels (1995), Benoit (2004), Edge (2021), Rhea Ripley (2023). #30 winners: Undertaker, Cena, Triple H, Lesnar and Cody Rhodes. #27 has produced the most winners overall.</p></div>
+<div class="card"><h3>Most wins</h3><p>Stone Cold Steve Austin — <b>3</b> (1997, 1998, 2001). Two-time winners include Hogan, Michaels, Cena, Batista, Triple H, Orton, Edge, Lesnar, Rhodes, Charlotte Flair and Roman Reigns.</p></div>
+<div class="card"><h3>⏱Iron men & women</h3><p>Longest single Rumble run: Gunther, 1:11:40 (2023, entered #1, finished 2nd). Longest women's run: Bayley, 1:03:03 (2024). Ric Flair's 62 minutes to win in 1992 remains legendary.</p></div>
+<div class="card"><h3>Elimination kings</h3><p>Most in one match: Brock Lesnar, 13 (2020). Most all-time: Kane, 46 career eliminations. Shortest stay ever: Santino Marella, about 1 second (2009).</p></div>
+<div class="card"><h3>Lucky numbers</h3><p>#1 winners: Michaels (1995), Benoit (2004), Edge (2021), Rhea Ripley (2023). #30 winners: Undertaker, Cena, Triple H, Lesnar and Cody Rhodes. #27 has produced the most winners overall.</p></div>
 </div></section>
 
-<section id="records" data-searchable><h2>📊 Records & <span class="gold">Firsts</span></h2>
+<section id="records" data-searchable><div class="eyebrow"><span class="no">05</span> Records</div><h2>Records & <span class="gold">Firsts</span></h2>
 <div class="grid" id="recGrid"></div>
-<details open><summary>💼 Every Money in the Bank winner</summary><p id="mitb"></p></details>
-<details><summary>👑 King & Queen of the Ring winners</summary><p id="kotr"></p></details>
-<details><summary>🏛️ Hall of Fame highlights</summary><p>Founded in 1993 (first inductee: André the Giant), the Hall of Fame has honored 200+ inductees across 27 classes. Two-time inductees include Ric Flair, Shawn Michaels, Bret Hart, Booker T, Kevin Nash, Scott Hall, Hulk Hogan and Sean Waltman. Recent headliners: The Undertaker (2022), Rey Mysterio (2023), Paul Heyman (2024), Triple H (2025), and Stephanie McMahon & AJ Styles (2026, alongside Demolition, Dennis Rodman, and legacy honorees Sid and Bad News Brown). The 2026 “Immortal Moment” was Hogan vs. André at WrestleMania III.</p></details>
-<details><summary>🦃 Survivor Series & ☀️ SummerSlam notes</summary><p>Survivor Series (1987– ) is the second-oldest of the “Big Five.” The Undertaker debuted there in 1990; the Montreal Screwjob happened there in 1997; WarGames became its signature match in 2022. SummerSlam (1988– ) gave us Bret vs. Bulldog at Wembley (1992), the first TLC match (2000), and in 2026 a two-night Minneapolis show where Oba Femi beat Brock Lesnar inside Hell in a Cell in Lesnar's final match, and Roman Reigns beat Seth Rollins to keep the World Heavyweight Title.</p></details>
-<details><summary>🎖️ Grand Slam & Triple Crown</summary><p>The modern Grand Slam = world title + Intercontinental + United States + a tag title. Only 18 men had done it when John Cena completed the set in November 2025 by finally winning the Intercontinental Championship. Triple Crown (world + IC + tag) was first achieved by Pedro Morales. Women's Grand Slam champions include Bayley (the first), Sasha Banks, Asuka, Charlotte Flair, Becky Lynch and Rhea Ripley.</p></details>
+<details open><summary>Every Money in the Bank winner</summary><p id="mitb"></p></details>
+<details><summary>King & Queen of the Ring winners</summary><p id="kotr"></p></details>
+<details><summary>Hall of Fame highlights</summary><p>Founded in 1993 (first inductee: André the Giant), the Hall of Fame has honored 200+ inductees across 27 classes. Two-time inductees include Ric Flair, Shawn Michaels, Bret Hart, Booker T, Kevin Nash, Scott Hall, Hulk Hogan and Sean Waltman. Recent headliners: The Undertaker (2022), Rey Mysterio (2023), Paul Heyman (2024), Triple H (2025), and Stephanie McMahon & AJ Styles (2026, alongside Demolition, Dennis Rodman, and legacy honorees Sid and Bad News Brown). The 2026 “Immortal Moment” was Hogan vs. André at WrestleMania III.</p></details>
+<details><summary>Survivor Series & SummerSlam notes</summary><p>Survivor Series (1987– ) is the second-oldest of the “Big Five.” The Undertaker debuted there in 1990; the Montreal Screwjob happened there in 1997; WarGames became its signature match in 2022. SummerSlam (1988– ) gave us Bret vs. Bulldog at Wembley (1992), the first TLC match (2000), and in 2026 a two-night Minneapolis show where Oba Femi beat Brock Lesnar inside Hell in a Cell in Lesnar's final match, and Roman Reigns beat Seth Rollins to keep the World Heavyweight Title.</p></details>
+<details><summary>Grand Slam & Triple Crown</summary><p>The modern Grand Slam = world title + Intercontinental + United States + a tag title. Only 18 men had done it when John Cena completed the set in November 2025 by finally winning the Intercontinental Championship. Triple Crown (world + IC + tag) was first achieved by Pedro Morales. Women's Grand Slam champions include Bayley (the first), Sasha Banks, Asuka, Charlotte Flair, Becky Lynch and Rhea Ripley.</p></details>
 </section>
 
-<section id="legends" data-searchable><h2>💪 Legends & <span class="gold">Stars</span></h2>
+<section id="legends" data-searchable><div class="eyebrow"><span class="no">06</span> Legends</div><h2>Legends & <span class="gold">Stars</span></h2>
 <p class="sub">45 profiles. Filter by era, or use the search bar up top.</p>
 <div class="filters" id="eraFilters"></div>
 <div class="grid" id="starGrid"></div></section>
 
-<section id="factions" data-searchable><h2>🤝 Factions & <span class="gold">Stables</span></h2>
+<section id="factions" data-searchable><div class="eyebrow"><span class="no">07</span> Factions</div><h2>Factions & <span class="gold">Stables</span></h2>
 <div class="grid" id="factionGrid"></div></section>
 
-<section id="venues" data-searchable><h2>🏟️ Venues, TV & <span class="gold">The Big Shows</span></h2>
+<section id="venues" data-searchable><div class="eyebrow"><span class="no">08</span> Venues & TV</div><h2>Venues, TV & <span class="gold">The Big Shows</span></h2>
 <div class="grid">
 <div class="card"><h3>Madison Square Garden, NYC</h3><p>WWE's spiritual home: WrestleManias 1, 10 and 20, the first SummerSlam, Royal Rumbles, and Bruno Sammartino's legendary sellouts. If it mattered in the territory days, it happened at the Garden.</p></div>
 <div class="card"><h3>Stadium era</h3><p>AT&amp;T Stadium (WrestleManias 32 & 38), MetLife (29 & 35), SoFi (39), Allegiant Las Vegas (41 & 42) and Wembley-era London shows turned the big events into week-long festivals.</p></div>
-<div class="card"><h3>📺 Raw (1993– )</h3><p>Debuted Jan 11, 1993 from the Manhattan Center. 1,700+ episodes — the longest-running weekly episodic show in US TV history — and since Jan 2025 it streams live on Netflix.</p></div>
-<div class="card"><h3>📺 SmackDown (1999– )</h3><p>Debuted Aug 26, 1999; 1,400+ episodes. Named after The Rock's catchphrase, it became the “blue brand” and home of the Undisputed WWE Championship.</p></div>
-<div class="card"><h3>🟡 NXT (2010– )</h3><p>The developmental-turned-third-brand that produced Rollins, Reigns, Charlotte, Becky, Bayley and a generation of stars. TakeOver specials set a new bar for in-ring action in the 2010s.</p></div>
-<div class="card"><h3>🎪 The Big Five</h3><p>Royal Rumble (Jan) → WrestleMania (spring) → Money in the Bank / King & Queen of the Ring (summer) → SummerSlam (Aug) → Survivor Series: WarGames (Nov), plus Crown Jewel and international stadium shows.</p></div>
+<div class="card"><h3>Raw (1993– )</h3><p>Debuted Jan 11, 1993 from the Manhattan Center. 1,700+ episodes — the longest-running weekly episodic show in US TV history — and since Jan 2025 it streams live on Netflix.</p></div>
+<div class="card"><h3>SmackDown (1999– )</h3><p>Debuted Aug 26, 1999; 1,400+ episodes. Named after The Rock's catchphrase, it became the “blue brand” and home of the Undisputed WWE Championship.</p></div>
+<div class="card"><h3>NXT (2010– )</h3><p>The developmental-turned-third-brand that produced Rollins, Reigns, Charlotte, Becky, Bayley and a generation of stars. TakeOver specials set a new bar for in-ring action in the 2010s.</p></div>
+<div class="card"><h3>The Big Five</h3><p>Royal Rumble (Jan) → WrestleMania (spring) → Money in the Bank / King & Queen of the Ring (summer) → SummerSlam (Aug) → Survivor Series: WarGames (Nov), plus Crown Jewel and international stadium shows.</p></div>
 </div></section>
 
-<section id="quiz" data-searchable><h2>❓ Trivia <span class="gold">Quiz</span></h2>
+<section id="quiz" data-searchable><div class="eyebrow"><span class="no">09</span> Trivia</div><h2>Trivia <span class="gold">Quiz</span></h2>
 <div class="quiz"><p id="qText" style="font-size:20px;font-weight:800"></p><div id="qOpts"></div>
 <p id="qScore"></p><button class="gold" id="qNext">Next question ▶</button></div>
-<h3 style="margin-top:30px">🎲 Random fact</h3>
+<h3 style="margin-top:30px">Random fact</h3>
 <div class="fact" id="factBox">Tap the button for a piece of WWE history.</div>
-<p><button id="factBtn">🎲 Give me a fact</button></p>
+<p><button id="factBtn">Give me a fact</button></p>
 </section>
 
-<section data-searchable><h2>📚 Sources & <span class="gold">Disclaimer</span></h2>
+<section data-searchable><div class="eyebrow"><span class="no">10</span> Sources</div><h2>Sources & <span class="gold">Disclaimer</span></h2>
 <p class="sub">Unofficial fan-made history site. Not affiliated with, sponsored or endorsed by WWE or TKO Group Holdings. All wrestler names and event names are trademarks of their owners; this site uses them only to report historical facts and statistics. No logos, photos or footage are used — all design is original.</p>
 <p>Fact-checking sources: <a href="https://www.wwe.com" rel="noopener">WWE.com</a> results & title histories · <a href="https://en.wikipedia.org/wiki/WrestleMania_42" rel="noopener">Wikipedia — WrestleMania 42</a> · <a href="https://en.wikipedia.org/wiki/Royal_Rumble_(2026)" rel="noopener">Royal Rumble 2026</a> · <a href="https://en.wikipedia.org/wiki/Money_in_the_Bank_(2026)" rel="noopener">Money in the Bank 2026</a> · <a href="https://en.wikipedia.org/wiki/King_and_Queen_of_the_Ring_(2026)" rel="noopener">King & Queen of the Ring 2026</a> · <a href="https://en.wikipedia.org/wiki/WWE_Hall_of_Fame_(2026)" rel="noopener">Hall of Fame 2026</a> · year-end 2026 champion roundups (Khel Now, DAZN, Wrestling Central News). Champion list date-stamped Dec 29, 2026; announced attendances are WWE's announced figures.</p>
 </section>
 </div>
-<footer>THE VAULT — an unofficial fan archive · History through December 29, 2026 · Made with ❤️ for wrestling fans</footer>
+<footer><div class="fm">THE <span>VAULT</span></div><p>An unofficial fan archive · History through December 29, 2026 · Made with for wrestling fans</footer>
 <script>
 const $=s=>document.querySelector(s);
 const champs=[
@@ -343,7 +454,7 @@ const facts=["WrestleMania I was a gamble: if it failed, Vince McMahon said the 
 "CM Punk's 434-day WWE Title reign (2011–13) was the longest of the modern era until Roman Reigns.",
 "The first Money in the Bank cash-in: Edge speared a bloodied John Cena at New Year's Revolution 2006.",
 "André the Giant was the first inductee into the WWE Hall of Fame in 1993."];
-let fi=-1;$("#factBtn").onclick=()=>{let n;do{n=Math.floor(Math.random()*facts.length)}while(n===fi);fi=n;$("#factBox").textContent="💡 "+facts[n]};
+let fi=-1;$("#factBtn").onclick=()=>{let n;do{n=Math.floor(Math.random()*facts.length)}while(n===fi);fi=n;$("#factBox").textContent=""+facts[n]};
 // global search: filter cards/rows/sections
 const q=$("#q");
 q.addEventListener("input",()=>{const t=q.value.trim().toLowerCase();
@@ -351,4 +462,12 @@ document.querySelectorAll(".card, #wmTable tbody tr, #rrTable tbody tr").forEach
 el.classList.toggle("hidden",!!t&&!el.textContent.toLowerCase().includes(t))});
 if(t)document.querySelectorAll("details").forEach(d=>{if(d.textContent.toLowerCase().includes(t))d.open=true})});
 $("#clearQ").onclick=()=>{q.value="";q.dispatchEvent(new Event("input"));q.focus()};
+
+// reveal on scroll
+(function(){var els=document.querySelectorAll(".card,details,.tblwrap,.fact");
+if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+els.forEach(function(el){el.classList.add("rv")});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px 12% 0px"});
+els.forEach(function(el){io.observe(el)});
+setTimeout(function(){els.forEach(function(el){el.classList.add("in")})},2500);})();
 </script></body></html>
